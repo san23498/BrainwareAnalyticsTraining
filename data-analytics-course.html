@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analytics Mastery — 30-Hour Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f7ff;
+  --white: #ffffff;
+  --navy: #1e3a5f;
+  --blue: #3b82f6;
+  --blue-lt: #dbeafe;
+  --blue-md: #93c5fd;
+  --green: #10b981;
+  --green-lt: #d1fae5;
+  --orange: #f59e0b;
+  --orange-lt: #fef3c7;
+  --purple: #8b5cf6;
+  --purple-lt: #ede9fe;
+  --teal: #06b6d4;
+  --teal-lt: #cffafe;
+  --pink: #ec4899;
+  --pink-lt: #fce7f3;
+  --red: #ef4444;
+  --red-lt: #fee2e2;
+  --indigo: #6366f1;
+  --indigo-lt: #e0e7ff;
+  --gray: #64748b;
+  --gray-lt: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --sans: 'Nunito', sans-serif;
+  --head: 'Poppins', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --shadow: 0 4px 20px rgba(59,130,246,0.10);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.07);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7; overflow-x: hidden; }
+
+/* ========= HERO ========= */
+.hero {
+  background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 50%, #3730a3 100%);
+  color: #fff;
+  padding: 70px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute;top:-80px;right:-80px;
+  width:380px;height:380px;
+  background:radial-gradient(circle, rgba(96,165,250,0.2) 0%, transparent 70%);
+  border-radius:50%;
+}
+.hero::after {
+  content:'';
+  position:absolute;bottom:-100px;left:5%;
+  width:500px;height:500px;
+  background:radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%);
+  border-radius:50%;
+}
+.hero-inner { max-width:960px; margin:0 auto; position:relative; z-index:2; }
+.hero-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  backdrop-filter:blur(6px);
+  padding:6px 16px; border-radius:100px;
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;
+  color:rgba(255,255,255,0.9);margin-bottom:24px;
+}
+.hero h1 { font-family:var(--head); font-size:clamp(2.2rem,5vw,3.6rem); font-weight:800; line-height:1.15; margin-bottom:16px; }
+.hero h1 em { font-style:normal; color:#93c5fd; }
+.hero-sub { font-size:16px; color:rgba(255,255,255,0.75); max-width:560px; margin-bottom:40px; font-weight:300; line-height:1.8; }
+.hero-stats { display:flex; flex-wrap:wrap; gap:24px; }
+.stat {
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(8px);
+  padding:14px 20px; border-radius:16px; min-width:110px;
+  text-align:center;
+}
+.stat-num { font-family:var(--head); font-size:1.9rem; font-weight:800; color:#fbbf24; display:block; }
+.stat-label { font-size:11px; color:rgba(255,255,255,0.6); letter-spacing:1px; }
+
+/* ========= TOC ========= */
+.toc-section { background:#fff; padding:50px 40px; border-bottom:2px solid var(--border); }
+.toc-inner { max-width:960px; margin:0 auto; }
+.section-eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--blue); margin-bottom:8px; display:block; }
+.section-title { font-family:var(--head); font-size:1.8rem; font-weight:700; color:var(--navy); margin-bottom:28px; }
+.toc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+.toc-item {
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px; border-radius:12px;
+  border:2px solid var(--border);
+  text-decoration:none; color:var(--text);
+  transition:all 0.25s; background:#fff;
+  box-shadow:var(--shadow-sm);
+}
+.toc-item:hover { border-color:var(--blue); background:var(--blue-lt); transform:translateY(-2px); box-shadow:var(--shadow); }
+.toc-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.toc-num { font-family:var(--mono); font-size:11px; color:var(--muted); min-width:22px; }
+.toc-label { font-size:13px; font-weight:600; flex:1; }
+.toc-hrs { font-family:var(--mono); font-size:10px; color:var(--muted); white-space:nowrap; background:var(--gray-lt); padding:2px 8px; border-radius:6px; }
+
+/* ========= MAIN ========= */
+main { max-width:960px; margin:0 auto; padding:60px 40px; }
+
+/* ========= MODULE ========= */
+.module {
+  background:#fff;
+  border-radius:20px;
+  border:2px solid var(--border);
+  overflow:hidden;
+  margin-bottom:40px;
+  box-shadow:var(--shadow-sm);
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+.module-header {
+  padding:28px 32px 24px;
+  display:flex; align-items:flex-start; gap:20px;
+  border-bottom:2px solid var(--border);
+  position:relative;
+}
+.module-num-box {
+  width:56px; height:56px; border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--head); font-size:1.4rem; font-weight:800;
+  color:#fff; flex-shrink:0;
+}
+.module-meta { flex:1; }
+.module-eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.module h3 { font-family:var(--head); font-size:1.35rem; font-weight:700; color:var(--navy); line-height:1.3; }
+.module-badges { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+.badge { font-family:var(--mono); font-size:10px; padding:3px 10px; border-radius:6px; font-weight:600; letter-spacing:0.5px; }
+.badge-time { background:var(--orange-lt); color:#92400e; }
+.badge-level { background:var(--green-lt); color:#064e3b; }
+.pdf-btn {
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px; border-radius:10px;
+  font-family:var(--sans); font-size:12px; font-weight:700;
+  color:#fff; border:none; cursor:pointer;
+  text-decoration:none; transition:all 0.2s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  margin-top:2px;
+}
+.pdf-btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(0,0,0,0.2); }
+
+.module-body { padding:24px 32px 28px; }
+
+/* ========= TOPICS ========= */
+.topics-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:8px; margin-bottom:22px; }
+.topic {
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:12.5px; padding:9px 12px;
+  background:var(--gray-lt); border-radius:10px;
+  border:1px solid var(--border); transition:background 0.2s;
+}
+.topic:hover { background:var(--blue-lt); }
+.topic-arrow { flex-shrink:0; font-size:10px; margin-top:3px; }
+
+/* ========= RESOURCES ========= */
+.resources-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+@media(max-width:640px){.resources-grid{grid-template-columns:1fr;}}
+.resource-block { border-radius:14px; border:1.5px solid var(--border); overflow:hidden; }
+.resource-block-header {
+  padding:10px 16px;
+  font-family:var(--mono); font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+  font-weight:600; border-bottom:1.5px solid var(--border);
+}
+.resource-list { list-style:none; }
+.resource-list li {
+  padding:9px 16px; font-size:12.5px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:flex-start; gap:8px; transition:background 0.15s;
+}
+.resource-list li:last-child { border-bottom:none; }
+.resource-list li:hover { background:var(--gray-lt); }
+.resource-list li::before { content:"▸"; flex-shrink:0; font-size:10px; margin-top:3px; }
+.resource-list a { color:var(--navy); text-decoration:none; font-weight:500; }
+.resource-list a:hover { color:var(--blue); text-decoration:underline; }
+
+/* ========= NOTES ========= */
+.notes-block {
+  background:var(--orange-lt);
+  border-left:4px solid var(--orange);
+  border-radius:0 12px 12px 0;
+  padding:14px 18px;
+  margin:16px 0;
+  font-size:13px; color:#78350f;
+  line-height:1.7;
+}
+.notes-block strong { display:block; font-family:var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#92400e; margin-bottom:6px; }
+
+/* ========= TOOLS ========= */
+.tools-section { background:linear-gradient(135deg,#f0f7ff 0%,#e8f5e9 100%); padding:60px 40px; }
+.tools-inner { max-width:960px; margin:0 auto; }
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-top:28px; }
+.tool-card {
+  background:#fff; border:2px solid var(--border); border-radius:18px;
+  padding:20px 16px; text-align:center;
+  text-decoration:none; color:var(--text);
+  transition:all 0.25s; cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  display:block;
+}
+.tool-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--blue); }
+.tool-icon { font-size:2.2rem; margin-bottom:10px; display:block; }
+.tool-name { font-family:var(--head); font-size:13px; font-weight:700; color:var(--navy); }
+.tool-desc { font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5; }
+.tool-link-badge { display:inline-block; margin-top:8px; font-family:var(--mono); font-size:9px; padding:2px 8px; border-radius:6px; background:var(--blue-lt); color:var(--blue); font-weight:600; }
+
+/* ========= BOOKS ========= */
+.books-section { background:linear-gradient(135deg,#1e3a5f,#312e81); padding:60px 40px; }
+.books-inner { max-width:960px; margin:0 auto; }
+.books-section .section-eyebrow { color:#93c5fd; }
+.books-section .section-title { color:#fff; }
+.books-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin-top:28px; }
+.book-card {
+  background:rgba(255,255,255,0.07);
+  border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:18px; padding:22px;
+  transition:all 0.25s;
+  text-decoration:none; display:block;
+}
+.book-card:hover { background:rgba(255,255,255,0.13); border-color:rgba(250,204,21,0.5); transform:translateY(-3px); }
+.book-stripe { height:5px; border-radius:4px; margin-bottom:16px; }
+.book-title { font-family:var(--head); font-size:14px; font-weight:700; color:#fff; margin-bottom:4px; line-height:1.4; }
+.book-author { font-family:var(--mono); font-size:10px; color:rgba(255,255,255,0.45); margin-bottom:10px; }
+.book-desc { font-size:12px; color:rgba(255,255,255,0.65); line-height:1.6; }
+.book-tag { display:inline-block; margin-top:10px; font-family:var(--mono); font-size:9px; padding:2px 9px; border-radius:6px; border:1px solid; letter-spacing:1px; }
+.tag-free { border-color:#34d399; color:#34d399; }
+.tag-paid { border-color:rgba(255,255,255,0.3); color:rgba(255,255,255,0.5); }
+.tag-adv { border-color:#f472b6; color:#f472b6; }
+
+/* ========= TIMELINE ========= */
+.timeline-section { background:#fff; padding:60px 40px; }
+.timeline-inner { max-width:960px; margin:0 auto; }
+.timeline { position:relative; margin-top:32px; }
+.timeline::before { content:''; position:absolute; left:96px; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--blue),var(--purple)); border-radius:2px; }
+.tl-item { display:flex; gap:20px; margin-bottom:28px; position:relative; }
+.tl-week { min-width:88px; text-align:right; font-family:var(--mono); font-size:11px; color:var(--muted); padding-top:6px; }
+.tl-dot { width:18px; height:18px; border-radius:50%; background:var(--blue); border:3px solid #fff; box-shadow:0 0 0 3px var(--blue); margin-top:3px; flex-shrink:0; z-index:1; }
+.tl-content { flex:1; background:var(--gray-lt); border-radius:14px; padding:16px 20px; border:1.5px solid var(--border); }
+.tl-content h4 { font-family:var(--head); font-weight:700; font-size:14px; margin-bottom:4px; color:var(--navy); }
+.tl-content p { font-size:12.5px; color:var(--muted); line-height:1.6; }
+
+/* ========= FOOTER ========= */
+footer { background:var(--navy); color:rgba(255,255,255,0.5); text-align:center; padding:32px; font-family:var(--mono); font-size:11px; letter-spacing:1px; }
+
+@media(max-width:640px){
+  .hero,.toc-section,main,.tools-section,.books-section,.timeline-section{padding-left:18px;padding-right:18px;}
+  .module-header{flex-direction:column;gap:12px;}
+  .timeline::before{left:60px;}
+  .tl-week{min-width:52px;font-size:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Curriculum Design &nbsp;·&nbsp; 2025 Edition &nbsp;·&nbsp; Beginner to Advanced</div>
+    <h1>Data Analytics<br><em>Mastery Program</em></h1>
+    <p class="hero-sub">A structured 30-hour journey from zero to job-ready analyst — covering Excel, SQL, Python, Power BI, Statistics, and Machine Learning basics. Every module includes notes, videos & downloadable PDF study guides.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">30</span><span class="stat-label">Total Hours</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Modules</span></div>
+      <div class="stat"><span class="stat-num">60+</span><span class="stat-label">Topics</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">PDF Guides</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<section class="toc-section">
+  <div class="toc-inner">
+    <span class="section-eyebrow">📚 Course Index</span>
+    <h2 class="section-title">What You Will Learn</h2>
+    <div class="toc-grid">
+      <a class="toc-item" href="#m1"><div class="toc-dot" style="background:#3b82f6"></div><span class="toc-num">01</span><span class="toc-label">Foundations of Data Analytics</span><span class="toc-hrs">3 hrs</span></a>
+      <a class="toc-item" href="#m2"><div class="toc-dot" style="background:#10b981"></div><span class="toc-num">02</span><span class="toc-label">Excel for Data Analysis</span><span class="toc-hrs">4 hrs</span></a>
+      <a class="toc-item" href="#m3"><div class="toc-dot" style="background:#f59e0b"></div><span class="toc-num">03</span><span class="toc-label">SQL & Relational Databases</span><span class="toc-hrs">5 hrs</span></a>
+      <a class="toc-item" href="#m4"><div class="toc-dot" style="background:#8b5cf6"></div><span class="toc-num">04</span><span class="toc-label">Python for Analytics</span><span class="toc-hrs">5 hrs</span></a>
+      <a class="toc-item" href="#m5"><div class="toc-dot" style="background:#06b6d4"></div><span class="toc-num">05</span><span class="toc-label">Statistics & Probability</span><span class="toc-hrs">4 hrs</span></a>
+      <a class="toc-item" href="#m6"><div class="toc-dot" style="background:#ec4899"></div><span class="toc-num">06</span><span class="toc-label">Data Visualization & BI</span><span class="toc-hrs">4 hrs</span></a>
+      <a class="toc-item" href="#m7"><div class="toc-dot" style="background:#ef4444"></div><span class="toc-num">07</span><span class="toc-label">Advanced Analytics & ML Basics</span><span class="toc-hrs">3 hrs</span></a>
+      <a class="toc-item" href="#m8"><div class="toc-dot" style="background:#6366f1"></div><span class="toc-num">08</span><span class="toc-label">Capstone Projects & Portfolio</span><span class="toc-hrs">2 hrs</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<main>
+
+
+  <!-- MODULE 01 -->
+  <article class="module" id="m1">
+    <div class="module-header" style="background:linear-gradient(135deg,#dbeafe,#fff);">
+      <div class="module-num-box" style="background:#3b82f6;">01</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module One · Foundations</div>
+        <h3>Foundations of Data Analytics</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 3 Hours</span>
+          <span class="badge badge-level">Beginner</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#3b82f6;" onclick="downloadPDF('01','Foundations of Data Analytics')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>What is Data Analytics?</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Types: Descriptive, Diagnostic, Predictive, Prescriptive</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Data Analyst vs Scientist vs Engineer</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Analytics Workflow & CRISP-DM Lifecycle</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Structured vs Unstructured vs Semi-Structured Data</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Data Sources & Collection Methods</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Data Quality: Accuracy, Completeness, Consistency</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>KPIs & Metrics — Defining Business Questions</div>
+        <div class="topic"><span class="topic-arrow" style="color:#3b82f6">▶</span>Real-world Use Cases: Retail, Finance, Healthcare</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        Focus on understanding the WHY before learning tools. Always start with a business question. Sketch the workflow: Collect → Clean → Analyze → Visualize → Act. Keep a personal glossary of terms as you go.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#dbeafe;color:#3b82f6;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=UA26m6iuqsM" target="_blank" rel="noopener">What is Data Analytics? — IBM Technology</a></li>
+            <li><a href="https://www.youtube.com/watch?v=yZvFH7B6gKI" target="_blank" rel="noopener">Google Data Analytics Certificate Intro</a></li>
+            <li><a href="https://www.youtube.com/watch?v=X3paOmcrTjQ" target="_blank" rel="noopener">Data Analyst Roadmap 2024 — Alex The Analyst</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#dbeafe;color:#3b82f6;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://www.coursera.org/professional-certificates/google-data-analytics" target="_blank" rel="noopener">Google Data Analytics Cert Week 1 Notes (free audit)</a></li>
+            <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-age-of-analytics-competing-in-a-data-driven-world" target="_blank" rel="noopener">McKinsey: 'The Age of Analytics'</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining" target="_blank" rel="noopener">Wikipedia: CRISP-DM Methodology</a></li>
+            <li><a href="https://towardsdatascience.com/a-day-in-the-life-of-a-data-analyst-e17c78e5429a" target="_blank" rel="noopener">Towards Data Science: Day in the Life of an Analyst</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 02 -->
+  <article class="module" id="m2">
+    <div class="module-header" style="background:linear-gradient(135deg,#d1fae5,#fff);">
+      <div class="module-num-box" style="background:#10b981;">02</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Two · Excel</div>
+        <h3>Excel for Data Analysis</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 4 Hours</span>
+          <span class="badge badge-level">Beginner → Intermediate</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#10b981;" onclick="downloadPDF('02','Excel for Data Analysis')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Excel Interface, Ribbon & Shortcuts</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Data Entry, Formatting & Validation</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>SUM, AVERAGE, COUNT, COUNTIF, IF, IFS</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>VLOOKUP, HLOOKUP, XLOOKUP</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>INDEX / MATCH</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Conditional Formatting</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Pivot Tables & Calculated Fields</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Pivot Charts & Slicers</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Sorting, Filtering, Advanced Filters</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Basic Charts: Bar, Line, Pie, Scatter</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Data Cleaning: Duplicates, TRIM, CLEAN</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>What-If Analysis & Goal Seek</div>
+        <div class="topic"><span class="topic-arrow" style="color:#10b981">▶</span>Power Query Introduction</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        Master Pivot Tables first — they solve 60% of analyst tasks. Practice on the free Superstore Sales dataset from Kaggle. Always explore data with Ctrl+End before analysis to understand the data range.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#d1fae5;color:#10b981;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=Vl0H-qTclOg" target="_blank" rel="noopener">Excel for Data Analysis Full Course — Alex The Analyst</a></li>
+            <li><a href="https://www.youtube.com/watch?v=opJgMj1IUrc" target="_blank" rel="noopener">Pivot Tables Complete Tutorial — Kevin Stratvert</a></li>
+            <li><a href="https://www.youtube.com/watch?v=v2oNWja7M2E" target="_blank" rel="noopener">VLOOKUP vs XLOOKUP — Leila Gharani</a></li>
+            <li><a href="https://www.youtube.com/watch?v=0BKlUySopU4" target="_blank" rel="noopener">Power Query Complete Tutorial</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#d1fae5;color:#10b981;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://support.microsoft.com/en-us/excel" target="_blank" rel="noopener">Microsoft Excel Official Documentation</a></li>
+            <li><a href="https://chandoo.org/wp/" target="_blank" rel="noopener">Chandoo.org — Excel Tips & Tricks</a></li>
+            <li><a href="https://www.kaggle.com/datasets/vivek468/superstore-dataset-final" target="_blank" rel="noopener">Kaggle: Superstore Sales Dataset (free)</a></li>
+            <li><a href="https://exceljet.net/excel-functions" target="_blank" rel="noopener">ExcelJet — Formula Reference Guide</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 03 -->
+  <article class="module" id="m3">
+    <div class="module-header" style="background:linear-gradient(135deg,#fef3c7,#fff);">
+      <div class="module-num-box" style="background:#f59e0b;">03</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Three · SQL</div>
+        <h3>SQL & Relational Databases</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 5 Hours</span>
+          <span class="badge badge-level">Beginner → Intermediate</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#f59e0b;" onclick="downloadPDF('03','SQL & Relational Databases')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>What is a Database? RDBMS Concepts</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>Tables, Rows, Columns, Keys</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>SELECT, FROM, WHERE</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>ORDER BY, LIMIT, DISTINCT, AS</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>Aggregates: COUNT, SUM, AVG, MIN, MAX</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>GROUP BY & HAVING</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>JOINs: INNER, LEFT, RIGHT, FULL</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>Subqueries & Nested Queries</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>CASE WHEN Statements</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>Window Functions: ROW_NUMBER, RANK, LAG, LEAD</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>CTEs — WITH Clause</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>Data Cleaning with SQL</div>
+        <div class="topic"><span class="topic-arrow" style="color:#f59e0b">▶</span>Date & String Functions</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        SQL is the #1 skill on data analyst job descriptions. Practice daily on SQLiteOnline.com — no install needed. Learning order: SELECT → WHERE → GROUP BY → JOINs → Window Functions → CTEs. Write every query by hand at least once.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#fef3c7;color:#f59e0b;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=HXV3zeQKqGY" target="_blank" rel="noopener">SQL Full Course — freeCodeCamp (4.2 hrs)</a></li>
+            <li><a href="https://www.youtube.com/watch?v=7GVFYt6_ZFM" target="_blank" rel="noopener">Advanced SQL for Analytics — Alex The Analyst</a></li>
+            <li><a href="https://www.youtube.com/watch?v=Ket5r4E0d28" target="_blank" rel="noopener">Window Functions Tutorial — Tech TFQ</a></li>
+            <li><a href="https://www.youtube.com/watch?v=psIBMMTVkAM" target="_blank" rel="noopener">SQL for Data Analysts — Tina Huang</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#fef3c7;color:#f59e0b;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://mode.com/sql-tutorial/" target="_blank" rel="noopener">Mode SQL Tutorial — mode.com/sql-tutorial</a></li>
+            <li><a href="https://sqlzoo.net/" target="_blank" rel="noopener">SQLZoo — Interactive SQL Tutorials</a></li>
+            <li><a href="https://datalemur.com/" target="_blank" rel="noopener">DataLemur — Real Interview SQL Questions</a></li>
+            <li><a href="https://www.hackerrank.com/domains/sql" target="_blank" rel="noopener">HackerRank SQL Challenges</a></li>
+            <li><a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">W3Schools SQL Reference</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 04 -->
+  <article class="module" id="m4">
+    <div class="module-header" style="background:linear-gradient(135deg,#ede9fe,#fff);">
+      <div class="module-num-box" style="background:#8b5cf6;">04</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Four · Python</div>
+        <h3>Python for Data Analytics</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 5 Hours</span>
+          <span class="badge badge-level">Intermediate</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#8b5cf6;" onclick="downloadPDF('04','Python for Data Analytics')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Python Setup: Jupyter & Google Colab</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Variables, Data Types, Type Casting</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Lists, Tuples, Dicts, Sets</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Control Flow: if/else, loops, comprehension</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Functions, Lambda & *args/**kwargs</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>NumPy: Arrays, Broadcasting, Math ops</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Pandas: DataFrame & Series Basics</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Reading CSV/Excel files</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Data Cleaning: nulls, duplicates, dtypes</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Filtering, Sorting, GroupBy</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Merge & Concat DataFrames</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Matplotlib: Line, Bar, Scatter Charts</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Seaborn: histplot, boxplot, heatmap</div>
+        <div class="topic"><span class="topic-arrow" style="color:#8b5cf6">▶</span>Full EDA Workflow</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        Use Google Colab — free, cloud-based, no setup. Core methods to master first: df.head(), df.info(), df.describe(), df.isnull().sum(), df.groupby(). Build a complete EDA on the Titanic dataset as your first real project.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#ede9fe;color:#8b5cf6;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=r-uOLxNrNk8" target="_blank" rel="noopener">Python for Data Analysis — freeCodeCamp</a></li>
+            <li><a href="https://www.youtube.com/watch?v=vmEHCJofslg" target="_blank" rel="noopener">Pandas Tutorial Series — Corey Schafer</a></li>
+            <li><a href="https://www.youtube.com/watch?v=a9UrKTVEeZA" target="_blank" rel="noopener">Matplotlib Crash Course — Sentdex</a></li>
+            <li><a href="https://www.youtube.com/watch?v=6GUZXDef2U0" target="_blank" rel="noopener">EDA with Python — Ken Jee (Kaggle)</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#ede9fe;color:#8b5cf6;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener">Pandas Official Documentation</a></li>
+            <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn: Python + Pandas (free)</a></li>
+            <li><a href="https://realpython.com/pandas-dataframe/" target="_blank" rel="noopener">Real Python: Pandas DataFrame Guide</a></li>
+            <li><a href="https://www.kaggle.com/c/titanic" target="_blank" rel="noopener">Kaggle: Titanic Dataset (first project)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 05 -->
+  <article class="module" id="m5">
+    <div class="module-header" style="background:linear-gradient(135deg,#cffafe,#fff);">
+      <div class="module-num-box" style="background:#06b6d4;">05</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Five · Statistics</div>
+        <h3>Statistics & Probability</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 4 Hours</span>
+          <span class="badge badge-level">Intermediate</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#06b6d4;" onclick="downloadPDF('05','Statistics & Probability')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Mean, Median, Mode — when each matters</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Variance & Standard Deviation</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Percentiles, Quartiles & IQR</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Distributions: Normal, Skewed, Bimodal</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Outlier Detection: Z-score & IQR</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Probability Basics & Conditional Probability</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Pearson & Spearman Correlation</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Correlation vs Causation</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Hypothesis Testing & p-value</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Type I & Type II Errors</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>t-Tests & Chi-Square Tests</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Confidence Intervals</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>A/B Testing Fundamentals</div>
+        <div class="topic"><span class="topic-arrow" style="color:#06b6d4">▶</span>Central Limit Theorem</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        Focus on WHAT each statistic tells you, not just formulas. A p-value < 0.05 means 'unlikely by chance' — NOT 'the result is important.' Practice A/B testing by analyzing real email campaign experiments. Use scipy.stats in Python.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#cffafe;color:#06b6d4;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=xxpc-HPKN28" target="_blank" rel="noopener">Statistics for Data Science — Krish Naik</a></li>
+            <li><a href="https://www.youtube.com/watch?v=qBigTkBLU6g&list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9" target="_blank" rel="noopener">StatQuest Playlist — Josh Starmer (highly recommended)</a></li>
+            <li><a href="https://www.youtube.com/watch?v=5OL1RqHrZQ8" target="_blank" rel="noopener">Hypothesis Testing Full Guide — zedstatistics</a></li>
+            <li><a href="https://www.youtube.com/watch?v=VK-sDf2R9YY" target="_blank" rel="noopener">A/B Testing Guide — DataCamp</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#cffafe;color:#06b6d4;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noopener">Khan Academy: Statistics & Probability (free)</a></li>
+            <li><a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">Seeing Theory: Visual Probability (free interactive)</a></li>
+            <li><a href="https://greenteapress.com/wp/think-stats-2e/" target="_blank" rel="noopener">Think Stats 2e — Allen Downey (free PDF)</a></li>
+            <li><a href="https://booking.ai/the-design-and-analysis-of-a-b-tests-at-booking-com-a3b4ed9e1af7" target="_blank" rel="noopener">Blog: A/B Testing at Booking.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 06 -->
+  <article class="module" id="m6">
+    <div class="module-header" style="background:linear-gradient(135deg,#fce7f3,#fff);">
+      <div class="module-num-box" style="background:#ec4899;">06</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Six · Visualization</div>
+        <h3>Data Visualization & BI</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 4 Hours</span>
+          <span class="badge badge-level">Intermediate</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#ec4899;" onclick="downloadPDF('06','Data Visualization & BI')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Principles of Good Visualization</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Choosing the Right Chart Type</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Color Theory for Dashboards</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Avoiding Chart Junk</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Power BI: Interface & Data Import</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Power Query in Power BI</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>DAX: Calculated Columns vs Measures</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Interactive Dashboards: Slicers, Drill-throughs</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>KPI Cards, Gauge Charts, Maps</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Tableau Fundamentals</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Google Looker Studio (free)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Data Storytelling Techniques</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ec4899">▶</span>Dashboard Design: F-pattern & Layout</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        Power BI is free for desktop use. The golden rule: if a viewer needs more than 5 seconds to understand a chart, redesign it. First project: build a Superstore Sales dashboard with 5 charts + 2 slicers. Start with the question, then choose the chart.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#fce7f3;color:#ec4899;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=TmhQCQr_TIY" target="_blank" rel="noopener">Power BI Full Course — Pragmatic Works</a></li>
+            <li><a href="https://www.youtube.com/watch?v=ykvAWKML9Gk" target="_blank" rel="noopener">Tableau for Beginners — Simplilearn</a></li>
+            <li><a href="https://www.youtube.com/watch?v=aHaOIvR00So" target="_blank" rel="noopener">Storytelling with Data — Google Talks</a></li>
+            <li><a href="https://www.youtube.com/watch?v=0Blg6H2DQSY" target="_blank" rel="noopener">Looker Studio Dashboard Tutorial</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#fce7f3;color:#ec4899;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/" target="_blank" rel="noopener">Microsoft Power BI Official Docs</a></li>
+            <li><a href="https://public.tableau.com/app/discover" target="_blank" rel="noopener">Tableau Public Gallery — for inspiration</a></li>
+            <li><a href="https://www.storytellingwithdata.com/blog" target="_blank" rel="noopener">Storytelling with Data Blog</a></li>
+            <li><a href="https://academy.datawrapper.de/" target="_blank" rel="noopener">Datawrapper Academy — chart best practices</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 07 -->
+  <article class="module" id="m7">
+    <div class="module-header" style="background:linear-gradient(135deg,#fee2e2,#fff);">
+      <div class="module-num-box" style="background:#ef4444;">07</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Seven · Advanced</div>
+        <h3>Advanced Analytics & ML Basics</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 3 Hours</span>
+          <span class="badge badge-level">Advanced</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#ef4444;" onclick="downloadPDF('07','Advanced Analytics & ML Basics')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>ML vs Traditional Analytics</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Supervised vs Unsupervised Learning</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Linear Regression: R-squared & Coefficients</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Logistic Regression & Classification</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Decision Trees & Random Forests (Concept)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>K-Means Clustering & Elbow Method</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Scikit-learn: fit() → predict() → score()</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Train/Test Split & Cross-Validation</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Model Evaluation: Accuracy, Precision, Recall, F1</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Confusion Matrix</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Feature Engineering & Scaling</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Time Series Basics: Trend & Seasonality</div>
+        <div class="topic"><span class="topic-arrow" style="color:#ef4444">▶</span>Intro to NLP: Sentiment Analysis</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        You don't need to build ML from scratch — understand WHEN to apply models and HOW to interpret results. Focus on Linear Regression first. Scikit-learn's consistent API (fit → predict → evaluate) applies to every model. Biggest mistake: jumping to ML before mastering data cleaning.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#fee2e2;color:#ef4444;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=i_LwzRVP7bg" target="_blank" rel="noopener">ML for Beginners — Google Developers (series)</a></li>
+            <li><a href="https://www.youtube.com/watch?v=7eh4d6sabA0" target="_blank" rel="noopener">Linear Regression Explained — StatQuest</a></li>
+            <li><a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener">Neural Networks Visual — 3Blue1Brown</a></li>
+            <li><a href="https://www.youtube.com/watch?v=0Lt9w-BxKFQ" target="_blank" rel="noopener">Scikit-learn Tutorial — Sentdex</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#fee2e2;color:#ef4444;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">Scikit-learn Official Documentation</a></li>
+            <li><a href="https://www.kaggle.com/learn/intro-to-machine-learning" target="_blank" rel="noopener">Kaggle Learn: Intro to Machine Learning (free)</a></li>
+            <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google ML Crash Course (free with exercises)</a></li>
+            <li><a href="https://towardsdatascience.com/" target="_blank" rel="noopener">Towards Data Science: ML for Analysts</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MODULE 08 -->
+  <article class="module" id="m8">
+    <div class="module-header" style="background:linear-gradient(135deg,#e0e7ff,#fff);">
+      <div class="module-num-box" style="background:#6366f1;">08</div>
+      <div class="module-meta">
+        <div class="module-eyebrow">Module Eight · Projects</div>
+        <h3>Capstone Projects & Portfolio</h3>
+        <div class="module-badges">
+          <span class="badge badge-time">⏱ 2 Hours</span>
+          <span class="badge badge-level">All Levels</span>
+        </div>
+      </div>
+      <button class="pdf-btn" style="background:#6366f1;" onclick="downloadPDF('08','Capstone Projects & Portfolio')">
+        ⬇ Download PDF Notes
+      </button>
+    </div>
+    <div class="module-body">
+      <div class="topics-grid">
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Project 1: Sales Dashboard (Excel + Power BI)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Project 2: COVID-19 EDA (Python + Pandas)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Project 3: E-commerce SQL Analysis (RFM)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Project 4: Customer Churn Prediction (ML)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Project 5: HR Analytics Dashboard (Tableau)</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Setting Up GitHub: repos, commits, README</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Writing a Great Project README</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>GitHub Pages: Free Portfolio Hosting</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Portfolio Checklist: 3-5 diverse projects</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Resume: Quantify impact, list tools</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>LinkedIn Optimization: headline & projects</div>
+        <div class="topic"><span class="topic-arrow" style="color:#6366f1">▶</span>Mock Interview Questions & STAR Method</div>
+      </div>
+      <div class="notes-block">
+        <strong>📝 Student Notes & Tips</strong>
+        Your portfolio matters more than your degree for entry-level roles. Each project needs: problem statement, dataset source, methodology, key findings, shareable link. Recruiters spend ~45 seconds on a portfolio — make key findings visible immediately. LinkedIn headline: 'Data Analyst | Python · SQL · Power BI'.
+      </div>
+      <div class="resources-grid">
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#e0e7ff;color:#6366f1;">📺 Reference Videos</div>
+          <ul class="resource-list">
+            <li><a href="https://www.youtube.com/watch?v=oX2-4xQENBE" target="_blank" rel="noopener">Build a Data Analyst Portfolio — Alex The Analyst</a></li>
+            <li><a href="https://www.youtube.com/watch?v=UUvXE52vt_I" target="_blank" rel="noopener">GitHub for Data Analysts — Ken Jee</a></li>
+            <li><a href="https://www.youtube.com/watch?v=qiHCFEZQVk4" target="_blank" rel="noopener">Data Analyst Interview Prep — Tina Huang</a></li>
+          </ul>
+        </div>
+        <div class="resource-block">
+          <div class="resource-block-header" style="background:#e0e7ff;color:#6366f1;">📄 Reading Materials</div>
+          <ul class="resource-list">
+            <li><a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Kaggle Datasets — hundreds of free datasets</a></li>
+            <li><a href="https://data.world/" target="_blank" rel="noopener">data.world — Public Open Datasets</a></li>
+            <li><a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages Docs (free portfolio hosting)</a></li>
+            <li><a href="https://data.gov/" target="_blank" rel="noopener">data.gov — US Government Open Data</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- TOOLS SECTION -->
+<section class="tools-section">
+  <div class="tools-inner">
+    <span class="section-eyebrow">🛠️ Software & Platforms</span>
+    <h2 class="section-title" style="color:var(--navy)">Your Analyst Toolkit</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="https://www.microsoft.com/en-us/microsoft-365/excel" target="_blank">
+        <span class="tool-icon">📊</span>
+        <div class="tool-name">Microsoft Excel</div>
+        <div class="tool-desc">Data cleaning, Pivot Tables, basic analysis</div>
+        <span class="tool-link-badge">Download ↗</span>
+      </a>
+      <a class="tool-card" href="https://www.python.org/downloads/" target="_blank">
+        <span class="tool-icon">🐍</span>
+        <div class="tool-name">Python</div>
+        <div class="tool-desc">Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</div>
+        <span class="tool-link-badge">Download ↗</span>
+      </a>
+      <a class="tool-card" href="https://www.mysql.com/downloads/" target="_blank">
+        <span class="tool-icon">🗄️</span>
+        <div class="tool-name">MySQL / PostgreSQL</div>
+        <div class="tool-desc">SQL querying & database management</div>
+        <span class="tool-link-badge">Download ↗</span>
+      </a>
+      <a class="tool-card" href="https://powerbi.microsoft.com/en-us/downloads/" target="_blank">
+        <span class="tool-icon">📈</span>
+        <div class="tool-name">Power BI Desktop</div>
+        <div class="tool-desc">BI dashboards, DAX, interactive reports</div>
+        <span class="tool-link-badge">Free Download ↗</span>
+      </a>
+      <a class="tool-card" href="https://public.tableau.com/en-us/s/download" target="_blank">
+        <span class="tool-icon">🎨</span>
+        <div class="tool-name">Tableau Public</div>
+        <div class="tool-desc">Visual analytics, storytelling, free version</div>
+        <span class="tool-link-badge">Free Download ↗</span>
+      </a>
+      <a class="tool-card" href="https://jupyter.org/install" target="_blank">
+        <span class="tool-icon">📓</span>
+        <div class="tool-name">Jupyter Notebook</div>
+        <div class="tool-desc">Interactive Python analysis environment</div>
+        <span class="tool-link-badge">Install ↗</span>
+      </a>
+      <a class="tool-card" href="https://colab.research.google.com/" target="_blank">
+        <span class="tool-icon">☁️</span>
+        <div class="tool-name">Google Colab</div>
+        <div class="tool-desc">Cloud notebooks, free GPU, no setup</div>
+        <span class="tool-link-badge">Open Free ↗</span>
+      </a>
+      <a class="tool-card" href="https://github.com/" target="_blank">
+        <span class="tool-icon">🐙</span>
+        <div class="tool-name">GitHub</div>
+        <div class="tool-desc">Portfolio hosting & version control</div>
+        <span class="tool-link-badge">Sign Up Free ↗</span>
+      </a>
+      <a class="tool-card" href="https://sqliteonline.com/" target="_blank">
+        <span class="tool-icon">⚡</span>
+        <div class="tool-name">SQLite Online</div>
+        <div class="tool-desc">Practice SQL directly in browser, no install</div>
+        <span class="tool-link-badge">Open Free ↗</span>
+      </a>
+      <a class="tool-card" href="https://www.kaggle.com/" target="_blank">
+        <span class="tool-icon">🏆</span>
+        <div class="tool-name">Kaggle</div>
+        <div class="tool-desc">Datasets, notebooks, competitions, free courses</div>
+        <span class="tool-link-badge">Open Free ↗</span>
+      </a>
+      <a class="tool-card" href="https://datastudio.google.com/" target="_blank">
+        <span class="tool-icon">📉</span>
+        <div class="tool-name">Looker Studio</div>
+        <div class="tool-desc">Free Google BI & reporting tool</div>
+        <span class="tool-link-badge">Open Free ↗</span>
+      </a>
+      <a class="tool-card" href="https://www.notion.so/" target="_blank">
+        <span class="tool-icon">📋</span>
+        <div class="tool-name">Notion</div>
+        <div class="tool-desc">Notes, project docs & portfolio planning</div>
+        <span class="tool-link-badge">Free Tier ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS SECTION -->
+<section class="books-section">
+  <div class="books-inner">
+    <span class="section-eyebrow">📚 Reference Library</span>
+    <h2 class="section-title">Recommended Books</h2>
+    <div class="books-grid">
+      <a class="book-card" href="https://wesmckinney.com/book/" target="_blank">
+        <div class="book-stripe" style="background:#3b82f6;"></div>
+        <div class="book-title">Python for Data Analysis (3rd Ed.)</div>
+        <div class="book-author">Wes McKinney · O'Reilly</div>
+        <p class="book-desc">The definitive Pandas guide by its creator. Covers DataFrames, data wrangling, and time series in depth.</p>
+        <span class="book-tag tag-free">FREE ONLINE ↗</span>
+      </a>
+      <a class="book-card" href="https://www.storytellingwithdata.com/books" target="_blank">
+        <div class="book-stripe" style="background:#ec4899;"></div>
+        <div class="book-title">Storytelling with Data</div>
+        <div class="book-author">Cole Nussbaumer Knaflic</div>
+        <p class="book-desc">Transforms how you think about charts. Essential reading before building any dashboard or visualization.</p>
+        <span class="book-tag tag-paid">BUY/LIBRARY</span>
+      </a>
+      <a class="book-card" href="https://www.amazon.com/Naked-Statistics-Stripping-Dread-Data/dp/039334777X" target="_blank">
+        <div class="book-stripe" style="background:#f59e0b;"></div>
+        <div class="book-title">Naked Statistics</div>
+        <div class="book-author">Charles Wheelan</div>
+        <p class="book-desc">Makes statistics intuitive and fun for non-math backgrounds. Perfect intro before formal stats study.</p>
+        <span class="book-tag tag-paid">BUY/LIBRARY</span>
+      </a>
+      <a class="book-card" href="https://greenteapress.com/wp/think-stats-2e/" target="_blank">
+        <div class="book-stripe" style="background:#06b6d4;"></div>
+        <div class="book-title">Think Stats 2nd Edition</div>
+        <div class="book-author">Allen B. Downey</div>
+        <p class="book-desc">Statistics with Python, exploratory data analysis, and probability. Available completely free as PDF/web.</p>
+        <span class="book-tag tag-free">FREE PDF ↗</span>
+      </a>
+      <a class="book-card" href="https://www.practicalsql.com/" target="_blank">
+        <div class="book-stripe" style="background:#10b981;"></div>
+        <div class="book-title">Practical SQL (2nd Edition)</div>
+        <div class="book-author">Anthony DeBarros · No Starch</div>
+        <p class="book-desc">Best hands-on SQL book for analysts. Uses PostgreSQL with real datasets and journalism use cases.</p>
+        <span class="book-tag tag-paid">BUY/LIBRARY</span>
+      </a>
+      <a class="book-card" href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/" target="_blank">
+        <div class="book-stripe" style="background:#ef4444;"></div>
+        <div class="book-title">Hands-On ML with Scikit-learn</div>
+        <div class="book-author">Aurélien Géron · O'Reilly</div>
+        <p class="book-desc">The go-to ML reference. Start Chapters 1–4 for analytics basics. Advance to deep learning later.</p>
+        <span class="book-tag tag-adv">ADVANCED ↗</span>
+      </a>
+      <a class="book-card" href="https://www.oreilly.com/library/view/data-science-from/9781492041122/" target="_blank">
+        <div class="book-stripe" style="background:#8b5cf6;"></div>
+        <div class="book-title">Data Science from Scratch</div>
+        <div class="book-author">Joel Grus · O'Reilly</div>
+        <p class="book-desc">Builds core algorithms from scratch in Python. Great for understanding what libraries do under the hood.</p>
+        <span class="book-tag tag-adv">INTERMEDIATE ↗</span>
+      </a>
+      <a class="book-card" href="https://www.the-modeling-agency.com/crisp-dm.pdf" target="_blank">
+        <div class="book-stripe" style="background:#6366f1;"></div>
+        <div class="book-title">CRISP-DM Reference Guide</div>
+        <div class="book-author">IBM / The Modeling Agency</div>
+        <p class="book-desc">The industry-standard framework for data mining projects. Essential reference for structured analytics work.</p>
+        <span class="book-tag tag-free">FREE PDF ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY TIMELINE -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+    <span class="section-eyebrow">📅 Study Plan</span>
+    <h2 class="section-title">10-Week Learning Timeline</h2>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:8px;">Based on 2–3 hours per day · Flexible self-paced schedule</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-week">Week 1–2</div><div class="tl-dot" style="background:#3b82f6;box-shadow:0 0 0 3px #dbeafe;"></div><div class="tl-content"><h4>Foundations + Excel (7 hrs)</h4><p>Modules 1 & 2. Set up tools, understand analytics basics, master Pivot Tables and XLOOKUP. Complete the Superstore dataset exercise.</p></div></div>
+      <div class="tl-item"><div class="tl-week">Week 3–4</div><div class="tl-dot" style="background:#f59e0b;box-shadow:0 0 0 3px #fef3c7;"></div><div class="tl-content"><h4>SQL Deep Dive (5 hrs)</h4><p>Module 3. Practice 30 minutes of SQL every day on SQLZoo or DataLemur. Complete 10 SQL challenges by end of week 4. Focus on JOINs and GROUP BY.</p></div></div>
+      <div class="tl-item"><div class="tl-week">Week 5–6</div><div class="tl-dot" style="background:#8b5cf6;box-shadow:0 0 0 3px #ede9fe;"></div><div class="tl-content"><h4>Python for Analytics (5 hrs)</h4><p>Module 4. Use Google Colab daily. Perform a full EDA on the Titanic dataset. Create at least 5 visualizations. Push your notebook to GitHub.</p></div></div>
+      <div class="tl-item"><div class="tl-week">Week 7</div><div class="tl-dot" style="background:#06b6d4;box-shadow:0 0 0 3px #cffafe;"></div><div class="tl-content"><h4>Statistics (4 hrs)</h4><p>Module 5. Khan Academy stats + StatQuest videos. Calculate correlation and run a basic hypothesis test using scipy.stats in Python with real data.</p></div></div>
+      <div class="tl-item"><div class="tl-week">Week 8</div><div class="tl-dot" style="background:#ec4899;box-shadow:0 0 0 3px #fce7f3;"></div><div class="tl-content"><h4>Visualization & BI (4 hrs)</h4><p>Module 6. Build your first Power BI dashboard on Superstore data. Follow a Tableau Public tutorial and publish your viz. Apply storytelling principles.</p></div></div>
+      <div class="tl-item"><div class="tl-week">Week 9</div><div class="tl-dot" style="background:#ef4444;box-shadow:0 0 0 3px #fee2e2;"></div><div class="tl-content"><h4>Advanced Analytics (3 hrs)</h4><p>Module 7. Run a linear regression in scikit-learn. Understand confusion matrices. Experiment with K-Means clustering on a customer dataset.</p></div></div>
+      <div class="tl-item"><div class="tl-week">Week 10</div><div class="tl-dot" style="background:#6366f1;box-shadow:0 0 0 3px #e0e7ff;"></div><div class="tl-content"><h4>Capstone + Portfolio (2 hrs)</h4><p>Module 8. Complete 2 capstone projects, polish GitHub README files, update LinkedIn with new skills. Start applying for internships or entry-level jobs!</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>DATA ANALYTICS MASTERY PROGRAM &nbsp;·&nbsp; 30 HOURS &nbsp;·&nbsp; BEGINNER TO ADVANCED &nbsp;·&nbsp; 2025 EDITION</p>
+  <p style="margin-top:8px;opacity:0.6;">All referenced resources are publicly available · Prices & availability subject to change · Designed for self-paced learners</p>
+</footer>
+
+<script>
+const PDFS={"01":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9TeW1ib2wgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDgrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDgrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjg0NQo+PgpzdHJlYW0KR2IhU24+PnM6dCZxOSJGb1tDZ2wiXjkvPjJkV3A0KzwqM3VMWTBtTVdUJUtOYTBwUk4zS2Fma1ZwOj5mNGg9YnQ5M0JoOGpfVWp1Tk9uPCQ0XltyMjRVTTMxSW45Rj5dKVsoP0w+UDMsKztEZ28rQypxXF40TTo1ZD5vTjhDUlJyJy9COy4rPWJhcElTUj1ZckNRb0VDMSFnP2JaI3BQRkByYjQkK2RzRFRXaDBhVVpvIV0uIytUJ0dPdGNrJTg1SThvUSIhb1tTWClJMydOZDcmbEpQSWhLOVUuYTBPQ09XMzFLb1xfOCI6MT88bU9gbjxRcltjTVFXY29LVylSXjVYZWw3UE8lZWBZWk8yXlZdYi1OLjRkNElETVEjTjc8Iy1EWHBrJkN0a0NSKlFMTTpHXy83Yz4/LWQxcGlOVnRkKVUpP2BVSTVaMDUiVCZhSmA0bzhVXDZsVGpPQkJmVkZ1Izprc1I0RV9VMmI7IVp1QF8hRnNtRmxSNTZSW0wsYEJZJGRiOUdkW08+UWtlJ0dbVi5OMy8pRjkjajtOMT9STUVhMmBlRlInTyJXSEtoIyw8WClVX0s1PnMsdFlXc20mUlZiLEUyTEg/ISVTdV9zVjFiTFsvQzkzUD47Y3RcOlwzKWEnMmsyaWZPZzJvN1RTOio6PWRzQTBGakZfNC5NITgxNlJpNSp1Jl4qMFhmX1pVaUJvZzFzbkcvK3IyZEY+P040Y05eWEVGVFhxNl1MVDk1aUFPYjdRbSVFdTIyZkxnNW4obGE/NC11KCw8QWl0dWVLKmddRCEtJ0xKLE1LaVowTzY0cT4rNSZDWSleVl1uYXEoRDErTSw9KDdPWSxXXHVOPXJMbytZWls5WUg5KksyUTxvYms4WmE6MjNedElGTiYnQGxhKFpIPChqJV1YT2FuNjRhWms4MyM5UyxycDleMDBcIU5LZlo1OFNgb2hyZi1FJVlXWm5zNS4sK0hQTDonPS9nP2RJXnFZYG5dVWJmbUEqIVtHImw7a09PJ1NAR1AzVVg5NiJEWmg4Oz4lbGs9blhzXGs/WDFZdEtuOUM0ZmopcDglKityJituQlBvakVtSllbMjcnSnFFM2xVPDJrSjIlcm8jMl9tXGJPLyNmIjA/MmpOZ2JvZC9EZWNBJVtcbF1ecVZtQjgqSllrOi9tQCEpKm9qVyJPNkJsRmM2ajprJ1RadVY/RjdgNyQvJUg5dXEsVCM9WjdibHU1UE8uTkRaYTJfZXJCUiRzNjM2bllNZEgyX1I+TEIqPSlnLDhhQ0g+ZT4pNCk5XHU0QGJCPWcvYUE0bFgmJyMnXjYwZl5qcyYxYUskJEBVTjM3RGA9UFVHIUJVP1JAT2lFTkU/QiZTJyFpXCUlK1o7QS1ASWA5dXQpOGUyJlk6WTFwPyFrQF1dOGU+LTosYz11LCJaKEQ8TUVVJixvVTFZOjo+Wjg3NGU6TVFGb2pgOi87QCd0LV1fXXM6TEZvMUUoLWonZFwwP2ZrOSVTSDArYFxtVnJnS0s5Qk5DNW45TUFMVUxdaVFya2NHLU8wQjxRV0ZbMjIubkRhJ01jOWlmY01VZCJwVmohODxfWlQpQ15RVjlUXCFOOSd1YyYmX2EnKiY9JTFhbTc3YUdaLCZFUGgsZ2ZVKDJAQypwakdGKEVLYEkrNSNkQDs3T1I/LVBmSUAkRkRDWWQpUS4laCZmcHVBRTtIbV5MWFRnM11eOSZdUjV0VXEmPVQnLiEuaSFNTC8sWTlGWUdnYmpfSi8yJW48NytYalBuPG5VO0FSQVwvLT9qVyI2RikuZ3BnIjUzMDRITl5hPkBrOXAlMFBSbl1QWic3TjhaTEI3VjszLiwnJWBrLzRWW2cqOkQ8NmJpWEpXPDlkT1YvV0svRDpYRjxiIXJhMDtJOjtyIiE2QDJ0bkUjKlRkIkoyT1Y2JlBQU0w2JGFOXi5kS2dILi0kLDkvMDFWMDsxTnFELWMtS29ub1MndGFDPHU9WUpFVXJZbzY6LmFuTURsUkpOM2ZrMnRbJC1IYDJKYlU/JFNRUWYmKkBwVXQyK0lsIiY8ViVfMj5XYDpBcCQwKjZqakZba0dYTm9fRi4wS2IsJEMySDNjVTdDQm9ZT2VWTzIrZWpnQyZkTlNUYjZXT0clMlFKcyohUGREJmVYVmx0Oj5OOHQ8U3JxLnEtWUJASUBYcDhHJCNrOksuRFNmISdCIUgiOjZ1KD0iISFgS18uK0UpZUleSWJfLVk6ajZbNTsiRG5tZHE+YGlEXms+QW1SLCJCayVMQldkVldKI0w7NHQ8WW8wOUZZXjlQXDNoJUFKZXQoVi00Rm47VE8oakZccDFtXzM9S1ltKypxQnVfJkY1ci1KVTZeLmcrLFJTMlU8Pjw1RixsJTw1SEB1SDgoczJeZmMiXmxQVVVxXFxlRCQjSTtTM0lkXFpjdCFLUEpHQyJ1TltRNk4vYTNHbTJOQTdtLUFtVCkhcSUtNGtNU1QkTyVkVSVEWyprcTgqKWdvXXFmP01kJWRMZHFXXTlDS09VQF8nRzpBYiptUiUtWnR1NjsxbCQnLWI3LzUidEhOMy8yW2M9R1klXj1RP280SlEyPVsibkRMQ2A6R1k9JzpxKVBhUzplYmpSKUh0RD1IV1JuM2hKODozTz1bKk0xSihqU3AzRURYUkNOLCc2InBeN1JkIiVhYCQsLy82YyYqKEZyYStlTSpURTMnbkRgLFtDcFElJ2MlUkEkJGxvMShmMS9eMFc5MWI3Y2JXVU9NQmI6JExmT0hSSEMwTS9JLmBua2BrTU03S2dBWjlGIkNzSWlvL19oYycuOl1GVDlwaVduUyQ3VkpDWTFOYFc5aEghPFw7SWQ8c0glSUNkK18hSWIxWC0ucGx0KllNaGs0WSlpX2dFOmBUPWdlITMiOEFgX0QxPTViO2BCIjRhbXVbWyIxLlQzJD0nVlgjYT1nSUsodTxCUlNPNTAhbjxpK1dTZWVlVClwVl1YWzc2UmImZic+O14oYGxiTmtPZS5wY2wnMmExbztpPylHPDRDWXFpQ1hGZF47JyFUOlcmYE9eOmskcFwoVTMwLDE0I3FJWSUhPFQiPVFeJTAuYjhrZGw/VlVJbUdVUEVWVi5JdGB1ZWtuV1VPTWxNTUg0JSxIOkonaHFnYlU0K25CUzg5TD9eNidTMzJicVZvSEE0OyQ6SDZwQTJuYXVJIlxKKk1jSiQyOTk8Zz1LQFYtPyQoTGolWFs9USVOTy1zbDc4bTckXkpBQ1RJJ19lNnNULGVKRmdKP2E0WjYwTyoxMjtJbz5LcmFiLzo6PlVPVGw0a2ZUNCdec1dpJ186U0IzMkxWUSoqYGBEUj4mUjhJVl5KImFxU3IxNGtWQGBtRzA7WiJCayUpbGEjUUFAJWJwJCgzLV5BS3BTKzJDXkxJN2pvKl86MFJHcXBaVz1CSnJfbDoiXVptO2lGa1MhTipSTVJqZHM8WlxjZ1ldUkpQPCZeWnRzbEtwVGxAJFkzRTJCLV1XaUR1cklBZVxdJjc9KGpoNWJwaT9uLmdxbU5XYDZbW2ZwJiteOWBaIll1L2tIViFaWWM4czJxVWImazdvR0tYdDgsUTlvPlwhSWNHTktqL3M+SzZZW0hkYk1YJj9DWVNyK25CMmktdDZLPUtZSFlTT3Jsay1JcF5UOyZHU00qWGheK2VeRTVsblBeYUIpdDJXZkBmN1g4JWQqTkZxNTtwPENoWklJZ3NOQT5aODlAVS1hLV89bV5dQWtQJXInXFlLOidob0tVW0pTT3J+PmVuZHN0cmVhbQplbmRvYmoKMTIgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODIyCj4+CnN0cmVhbQpHYXRtOTlsSExkJ1lPPEViVWxSaER0WDlWZmooN046ImhGYFBWYnFFakZVZSwmN0oqMGZDY29JL21zV0pdQllgRS9UciMna0tWNFQxSmlHJ2p1XS46bW1FVU8wZWVXLCRLX3AyaT41YVJVWHArRE9BWlhkWm5KKTorQDhxO2htOEIjKDVodVFMbUZYLGRLN1ZGLig9LDYkO1cuR1IuTiw8TXBjIVpudSRIXHI0JUhecTlhcD1oZG0mP25SNSxFZE5ENF0nbUxqKzBWTG05S0NzKS5gKCllKk1KQEEkXG9xKExZUEBoMjMnVG4tXUYsXSgvPScvJDw7NyRUJktdcl1qS1VfX2QwNVxIS2V1PHVBPDxXZEs0OV86NzoidE9bXThWZlZJWHIySEZVR05sZjU+TTRIRzxoMiEjajIqc0NCKWZAbVdgWTktOCZAK2NxczBsUWEtbjZlMiRlX0dWZ2tUQTpAclFSN1hMVk48QkZMI3AyMjppOFpoR00rOi1oNzk8bS9jWUZaPiMtdUpgT3UsOW0mXiw1RyVKZW9zOj9oL1A2OSMwXEJINSJHPzlbQ1whLmQqWGFbLCQnKT86XC9xOCNHNFw3QlVXOWtwVVVYJy9LP0dANk43NXI5RVVWLzI4RjZsTipYXVJkIywvTWFJaCJYOVhqLyZwPFcwJD5TP0YwcFEnQXMlS0NwQVY+TUhZW28+Q2pEMWY2LzYoMWlmYVRcISVQQyh0clpqcCRsVjZZPkMiVklfTCY5Zi8+Tms0K2hzM1xib046MDIqJ3AoWiZVPSJpcjNcNjYmSTxfKlFyK2ciVG4/PSZNcDUlIVY7RFhdVC9mK205bmEvVzVhMGtMNDtTMCs+cC9kXUknI0hqP0kjMHR0bCswNSlnIiMjcF82UlsqWmhjaFg3JXNcJGxjXDFIKVwiN2tvNDdeLDtSKCUtNVhaWyRyUkc4Yy9OSVxLODxMXCM/UD9RMlFCVD5TOCdhMkxSQFNwLzJkamRJTy8tR3AlMF8sPV8xcF1PJ14oWkhETWUlcWZmS1RbWDFfJiJNLUpQYjFwQzg4XVhFMEYrX2RlVDY/LFlxU1tuX2Iyfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzMTIgMDAwMDAgbiAKMDAwMDAwMDQyNCAwMDAwMCBuIAowMDAwMDAwNTAxIDAwMDAwIG4gCjAwMDAwMDA3MDYgMDAwMDAgbiAKMDAwMDAwMDkxMSAwMDAwMCBuIAowMDAwMDAwOTgwIDAwMDAwIG4gCjAwMDAwMDEyNjAgMDAwMDAgbiAKMDAwMDAwMTMyNiAwMDAwMCBuIAowMDAwMDA0MjYzIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGQ5ZGRlMWY0YzU5MGFjY2JmZWE0MWY0MDM5ZTM4MWYwPjxkOWRkZTFmNGM1OTBhY2NiZmVhNDFmNDAzOWUzODFmMD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOSAwIFIKL1Jvb3QgOCAwIFIKL1NpemUgMTMKPj4Kc3RhcnR4cmVmCjUxNzYKJSVFT0YK","02":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL1N5bWJvbCAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDgrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDgrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjk1Nwo+PgpzdHJlYW0KR2IhU25sVkhQMycqJDZhOy1OM2JSNjw3bExMM1VIK2JbWTgiM2FGT1w9RjtdV0dzdFVHOHJeMSM3UlszajEhYUdmTCcqXEppTVF0T2duXC49JydORW9ybExiVF06Zjxoc01LQkdRYGYiIjowXy8iOjNVPU4lVWJmZ0E+QkAnViROIS9CXWFiPUksWDg5LitzKU91OydrKCxuTGJXNTBNJCUsSi4pJElOcks6bV1rTjloVmdLQnRzYForcGpIP3BAUl47YUFQWFwxVEMjRzlPUENGak09V0AiZlxCRT9vNjJJaSUyKSM+XmVmR14/QzJFaUtkQEw6OmQyUUZLYDdsP1VqNGwrXkIyR1VdMDJwM3VJbytVTDA3bWNoTFg4VXBkJTxQSjlAOmpWamkoQGotK1M3TnVdbi5gYGxhNT9IZTQ1InFeZ3Jkblc/b24jRnU6Yl0wWmoiMy40ZVRXdGAmZkpzVWZGcyltWzVyIUhWLEhtVUdLUUBSMUVHYGxZWTs0YU4jNTFNZUk5WykodSFRUkAzbV89JmRPbC0wL14nUnBWNDhlTElpPyFNK0BiayI1dUphP0coR01DMy0mVTNEYXJjUT0mN2dBVDN0MlQrNXBhNVkmLnRhMldaQF9tT1w5SDxpbSljbUJOQWA3LUIuSzE2X2UoNDJlOCFAYC46Q3EyJDFuYSM0TW9wXWI8KGtpQEROTS4wRmI9SVpGUyJMMFFESElpMEsyUzkib0k0TmY9aT0yWkAyNlZWMzxkJClsY2MnZmY7P2Q1MDw2XiVyMSJdU2MvSDlAOXE6NSYuW11NJmU2XiwqVGNEbkE8IjxwP1FjZ05mZmlYOCNHRUJfcGBjOz83XEsmWkI8L2JEJj5gLGVrJzxpTClKPzNqRC9bY009a1FcU2hmQC1uQihjUThzVnE2cihXbDFxcy1uQkotZFcmRXBJNVhOLkwoXkEoYCdwOV5lVk9VNmNVTUosYyQiWXBFOTA3bF1YdGQwSj1pTVdhImcxSkpPc2JxN1ohVF0xIy1xdThgXXBDNUROU1VIXFhQOHJFdCRNRExMND44aUc/LGdJc3VEMlt1SWFBPUA9YWttJ2ZQXC4+S0cxYCZhQyJrLm4wJlxeMT5NM2hCMDkmU2g8IXRlNDxiOHU9Q2BjbmNtZ1kqOllAR0MwPUtvcC00YW1JWENLYnRRJkMjQ0o7aiEsQ0k/Z147VVZFYTo5cCVQMFNuYlIhInIsZGtTb0AmLS9zK2JHbFomQl4qX1JJIjNgRiRfOihMZChyPy5BN15GN0plXExbLmI1bkBoJFsvTypwVEpSUnRbIihRWnMoZ0ghYVs1TCJaM3BIWUtMUFVqWV4lWE5yOjFiK1NpPClERDJrOGNaRDVvQy04KEdsTzxHMUhwIlt0LT1lQT5eTT5jKjszInVDMFlvQzUlci4ucS9hJXFDa3RtUjJfYERXaTxpTkV0TVBCKy0+OEZ1LC9kXWxBbCQ5I2dcZmgxbDtxYCNVPVEiT2VibShLcDByR1d0T1BmY185TDltblFTYGN0UFxqIzFDLGNBbz87XCRoISNeWD4kJ1MiX2hUJlQ0NytfcEotX00nXFhrQClhQ15oMVslZmVfU2YjZUQ4ZV1HS1k3WDJdKmBYYTs0WXBcYUo7RF1hLmtKcCYmJ2FsNmIxWUZlV2ZWXHVFSC1sR2srQmdnXHJ0aSlpREVFOF5zK1lXZEAtMjA6UVk4M0dMTi06ZFZJXydSYlU+XVRDLS1ISDBkY14saWtLZzEwP1M3QTYiLWc6XCIhOTUsQWlDSkRqJVstPVMoXSpBWTphWkoxI1ZDPz1yVSpaKVkxc1VpT3IobytxRlg2UXBJbGg7a0VEb2NFPEtwSl9VcWI4PEdpcl4mVT5PKU1FampIZUUuVDBSVUNKKWFeLUQ+QF4tTiFqInBqNE9HKipQIXQxYCIpKk1HW0VAKUBDUCt0UE4wckUlZmI1MSshcjtWMUBaWWJtTUslKGJcLm0wJ1RFJFxOV0RLJDQhPD5UL1psbGlDJkM+cGRrM3NAb2dTQ1ZKNzIzcCpZO0QhXGMkJjk2ZUc4X19IUTZiIVdXMCxUNiwkQ14tX0k1a2dCUzF1VU1NL3J1U1Y0bjxLWi9EMktZcnQrVjBuOFNVUVUuXlg6XUROJnJfUTZOTVJYdF9bT2JsV1M1ay8rQjBZczEuN28zO3RlbUZHMW9wJ1kpXydrKWBiO1VMLUpgM2dXRC1RZmhRPSZlcjxtUis2NFsvRW5vN15mZS5hdS1YTW4uX2o6OCdDcytRZldEMG45L11UOGsrVXM/NycrWE5BbHVfPFtZO280OVddc0I6K3MvVVhdRmY0IihOJVJaK0tdMm5ZQmxUMypPPU9Pa0lKYGprWEk7PW0xTHAoZjRFTl8nZEBRWElURG04cEttVkRtXjojKTckNThXNSpBSlUibzdCVT5uNUkyXGFZOydqMEYyZiM7O0wxMVtpT2ZvZk1eKjJ0LCZgXiNUYm4wRiU+SVxCMUZILz5EWCdMWSxyOElecTY/KFlQTnVsYSltR0VPQWIpOGdiKU0qNmlJT18nbDxyL18xMko3UThMbigjUztAPEtUcWA6dDFxbFpqJVBXJT81SC1DIV1qRENwOGZVTFtqPiwoJVswLzRBPXBaIjlGIkg1UGNSbWIsZmlILTA+cHFMX0NAR3JoQlpGT2RIbyxQTS9BL2lCc11eQS0mSENQaWpdallWVCtga15lWiVsWUdrZzsrIyppJlErL2BCPCREWkBkXmxvYm0lZzhlT3UiTG1oITg2RTNASixOUyNoUzo5OVdYaiNIbEpLIltrUXBbS2E/NlhUWXMyalRRdVUsQkhAPEQqPDRiYVU5LnFVJG1wI2FOMGJSOEQuXV1WaEpaRmRPTTVKIkhNMms0O2pwMU85SyhUI2ROPF47VElQTWxMUUIzIzxyQUY3U0pKOGYrRDY/SUY8PyhHRkxqRGkkc2tPZ2dsUDRXWmo5Tl1iaHAmTEhkX19fZjAxTl9dJmAzSUZZQC9iIi84PWsjLE5gLWdPZVVXVFgoMmErJC5hJGVQUklpPj1eaV9PRUZkZjYvLTtUbVFgSGk2IzAnTz9PSUtXSmY/b1NWVlBsQDw8K05iKzxmPE4oKDQvN2NINSJyLi1nYy5aLkkkSkNwXTxSVGtuUjgrSzVwIipYKWI/cCVQXD49Y28naV1LN2QnQWJxOk9KWVtkXitqWVJhcF4xWztrVHFQZkBGSSdKXUdHZTlmIjs9ZVttVCpZXl8nKjtdQ0I5YDYlRTooVU8uU2smbmdHSjsnOEkjOEpGSGBkTSUtXl5VMU9kJU9uKEMzJjdLdW8sQyg0KWxEOF1WWGxpSWRMbUlBb05hSWg3WXFVQGo1RFksSmM7YUlabzhLNWopS1EzP1hqXjBrRjZrXClgQi8jUTRLX2kpa2o2R1tQYEJCIW1UayZlOiQnP2ROcWhXdF03SlhqZVBAYkQpSVwtJUwqXD5ocCY9ZEpIWi5iIVEwNzw4bWQySGY6S1tVKyNXKi41TGE0RltzblQwRSMkPEw3azRiOzhuU2NlayhsQUQmMEJiVW4jTHJjSWJpalQ3PjhlREM3QVM7L3NUNyk8VSZxY0ZIKzsoVjxgbFhDMGlgRE8pTVplTmNsMEhJITZaTG9BKUlzW0chKS5Tbj9ZY0hAZTEqby0qSGBUTWY4TDBJRykvWkFVST0hIVc8bDA4aTRwOS5HXDwqOjhpK3NfTydSMVFscypxNlNbQFYxZjwiTD07Wz9ZRXJGVToqcnFTT0Y0PExYYVxTI0MjRTVSL2VwVnFqVEdbXzxYQ1c7J0RHTm5TP28jL09PV0dfPGV1IlBXNTVsS3BVZmpyLmE8QEJbcj8jWjMoKzJoTjRULkUyXWM/QV0vLnE/aHRBPk5wQFQiYWJfJCtcTF1jfj5lbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEwMDkKPj4Kc3RyZWFtCkdhdUhJOWlLZSMmQUA3Lm0mOlljNjBRTFRoJkUhUmNuXj03LDhdQ11gbWg4RlhWQz9wXT0tYjwtNCxCJExDI1kqcW09ImFdREd1JG5cXmZmbkonbkBLWXFqOE4naXM0UD0uYjQqUjtPTGorbzpMOGVBKiw6T20mLyNZYzJOX187Q01rKzJmJzpmOjVHXmJRb0ZwcWlwT1BwVnFLJWhBKSopRydTWiNqMzNKKTZHJnMucUU5XnE9ZmhxLnRmZXEsR1ohLDJQVFw4OFBrWUokQi9dc28wQVw7ZzZZKDc/cF1jXyciL0VXJmVEaW5QO1Q6Z1hnUD1cKmhNdV5gT09RUW42bHRpTDxELCNELk9AY0JAIWopaUNCJkFFPklZVEM/I1k9M1MuKlBCLzxhUTFAOl9bW2FRUjFcNmk8Vk5MdFk3RWBwQD5XWkFoaE81NllIVmkkXThXMGdbWy8zW2kvXCZGJFJYRmE0WlE8Ri1kSyZiWGBZTClEUjBFL0YvOWxnRTdPYyheTDUvWVdtQiQvOCEqMVdLSDJsUWE5Lj8vbjhJNEI3VjlsQl0zaVcmSD8paillNCxEQy0+bSJtPGxvL3NuMzpKPkpbZktfTEQtPiFZTyRpR0dqJk00Ky1KYllpKkY2IjVCMi8yal1BT0hZYEZka0whWTgqWExcN2wic3FyJ0Q8aipIT0tDIis4dWVjQGM6YUU8IkQha1x0SV5bKTFRLmM6PTA5ZlxvIUgkKz1TITlhYmRMUyNLLU0hbGpzQ0VLOiU6TVhaVGg6UG8iRm4jTCwhWyN1JVtcUiFZbiJrTyJGPCVOLjMkXjJfW109XjRxV0lCV2UoTjkpJSsvUnAuXGtYLTMhRXNAVk1xaXJnRT0wKEdHJ1dVZShzLSpfWENWWipvOmJBMD1RWF5XJiMiOFdyPm0rY0ZbQGJWR28nK0hLWC5eJSdJdU5nXGg7IkRgM3Jwb3I5OlwlPXNfazcqXCUjPTRxTlgrSDVhOCswJ1xiUFNHVyxsZDIkImswX3VkQ0pIWmkhJzRJN2xTdW8pV0BcbmhOYjVWRiFPNDQnUjZxXCZYKjZAP1kiYVJWMUkqI1MtKmVdKzJmcSYmYDlaUWltMChfLj5dKzVlRVMscUdwSFohVj8/PEJWI0hRLUtbSzhTajkuTkhIUj43by8/PkQkXkNqTlskSHNKOSRoUGYhQCRxRF9wIXA/dENiR11IWT5pNVY6WyNDa3FERyNQU25DPmgtQz9ILTlXPGI5S3JXYVtvLVMvWFIxdEZnQG5ZTWYjRT1zc145bjwnXEtuQ09iWls5O2lLSXNnVnI0XFoqSU1aR2IjOVBUYz5Rfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzMTIgMDAwMDAgbiAKMDAwMDAwMDM4OSAwMDAwMCBuIAowMDAwMDAwNTAxIDAwMDAwIG4gCjAwMDAwMDA3MDYgMDAwMDAgbiAKMDAwMDAwMDkxMSAwMDAwMCBuIAowMDAwMDAwOTgwIDAwMDAwIG4gCjAwMDAwMDEyNjAgMDAwMDAgbiAKMDAwMDAwMTMyNiAwMDAwMCBuIAowMDAwMDA0Mzc1IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDNmNjNkZmIzODc1MmMyNGEwYzI2NThmZmE3YWIwNDlmPjwzZjYzZGZiMzg3NTJjMjRhMGMyNjU4ZmZhN2FiMDQ5Zj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOSAwIFIKL1Jvb3QgOCAwIFIKL1NpemUgMTMKPj4Kc3RhcnR4cmVmCjU0NzYKJSVFT0YK","03":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL1N5bWJvbCAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDgrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDgrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzAwMAo+PgpzdHJlYW0KR2IhU25EL1lvZCcpbkowMSIpPTpwWTsiTl5AOV0sOCZXRSg+NmgmYUJodFFyJ3QjdCw0VyUpNDlkQUk5SXFITilCUF8udTxqJ3FBOWl1JCRtRmMsYUI4N2UraVhhLlw6WmheKipyT1w9NVVebS81ZStcSSloUilqSTZTb0s5cTxfZkA7LSxZNlc5QUcnIS1qdGBSN2MoaklrXT5UMWknXGMzUTNLXE4sT1g0VlA+Qy1qSidWR186XTxfIkFkPkM+TDs7UGhpP2JcK0ZbPF5sISMrI0NoVUxVYCk7c0RrOG1xWG0xLFU4JW0qPiIiSnBSOGUoIjtTZGksRCVtUERubUtDaSZNPEJnXl5CWC1HR15tZms1MmFiZTdxdTM3ZkQuM2BWSGI5RFsxIWFyMURKOVdXMXByRj9jTktsU0FnQzNMJlx1R1wtXG0jLGQ6NlklRTBpdGwwRE9qNyUkVS5ATVxhLC10aTRNM0w0RUMrK0JXWjopMlRaKCctZWNNVFVgJWtJYixQUj9iWWAtNU8yMksnSUE1SitibkxIbkA7KyFdbE1VNlsvY0UmYyxXQTd0KF8sNVApWWRXQ1N0TjhvNVFUMkBeKWdXOkZnTiQtL3IoJCEhPzskU0I9Uy9KQUw4OUsiZSllNjtHTitVRiMtJDxdOF9BWlAvMClyP1suJU5HYVkvV0Y6K11qK0YtV1JfKSdeJ2dlZUZRNEdlJltUXyFQUW8ySkNbbSZZO0knTmJka19EQSs+OXJ1UiVSbis8OSJgSFBjNkVyYi5mOTc+I0RFJStTQGJIWVdJZDM+RlNhPGIqPlFLPD4iQE5XYSMwYWMpcGs/WGxvRkcvOVRdckxkQ2F1OCMnO19fcTYlLyZBRSFHUU0xNW9OMy02VW02TGZeMiRfMyskTEZ1RTsyb0NzM1VqVlA8WidrY2FVM09ROytdbEtlVjdWWkcjVClVO2czOlQ5W1RrNzhqNlNFPzNnR1JWY3VCPCs5Zk9OXTc3WixHQixsdUJjS2pkPydgPy1rUFBAb29KJ1VoQm0sXHJyIyd0ZlJDSVJWZmcsWE1GQUg8Lm1fQ01zK0NJPjNDRklWQChydUNHXSxRTmBIJVpcRThNS24mI0MlbUNZZ2VeSSZfb2QiVz05MD46Jk5AbSJQWHEnNjRcYWZgIzFVQSVqc0ZbU0tHYkkxTT8lZ18sUFMuTzxuUW89VkFZKWRqSmc0cWI8Xk80RkxcRCImNDglbVEiYzpxMFdVZ18+KyhOa1JBbHFebTBgLicvVTFgJHRRYG5DJ3FvK3AtXzEjKjxDZDcjUWFmLFhvOE1MOSdAcSZXPTc4KFwnUS4kXGQ2LjUmaWpCTTQ/XEdqSlclOzBeWTwvQ29LP1gwR0RBSWcoVCZoSj4ibC5ZajM6W2xrQiZodF1LZFpLXDlfYjoqNFZvIydqTHRlYG5XayUiOSZvXCN1RFFKKG0iJz5LIUBCRTlLcygraE1oXmwwKXJfMFNNP1JkZG1rJTAjSCk0XzYhT25UMFk2blAhMWNTJFVpJStfR1FjZTQjXWsyNExpRk91OUdWIU0wNiNsPU1NLHE7UllfbzA9TUQ8MVRPMUNSUjBJJDRKZ2NaOVhCcjhbJEhxLTombzIsTi9GdS1Wa2g2XD9tTExvdU0/NyxbaSFmLXVybyFKbWJuLEs7THBBb0gxIkg0ZitSNzVwKHRQQV5XWltiTHBOOTdsKmUhbkU/Q21jW1pQX0hiSGVebixHTishIVNxbSQ9MWFCV2FKcXEnUUtMcD9KMF9JZDpRc0olI3A8XGZeby9NPWFXV01BSD5wQF1yX0s1Q11uPWxOWmhBSyFTSiEjVSgrU19OPy0udEdVakcrJ2pBVUZzQzsidFhqJ2xVby0lcmdeRV1YWiY9a2lic2olZC47N0c5JSlOOCt0O3RhPHFkUGxDZCNRQWFdckkxSUI4UDdAKFZvQFokY0UzRkApYklmQzdUXlYtbShBJCNUNklsJz91XWYnP2QkLFoqMmsrVFo4OFhAQyxOUUI5MGczSUBTMS1xNTlcVVNRb11lXk9XXjNBLyRuLixKSjQmU2FOVlxqKHNRQVQ8YiovX19zaSsxW1BIYj9OcDVrQHRnPFlmNkpDbT5mQCRJbSgyW0FJJilnIUdpKWhVRnRyWEAxUVNMcDEhPDwzJTFaQE9bSi5RQzo+Wy8hMys5K3RRYj1OQWExLFhALyIpNnMtTllLSnU7JC80R2sqUVhIZCwoXycvdSdiWFtQI101N3RDVlthMGcvT090Pm1kVEpLYG4tNDsoTCteQ0QzKSpsTThvSzZuVlFjOSZdWlkxaE4vZy9AMVFtIVJdSTk6LTopZkgkWWxgR1FnNk0qQ1JeVzYkJkldQTEiRGZwby8nV1kqbC1FNiEvbiRwZnVzQiRFSHVTM0tZZDU8JT1VYGRuTjgwUjhwOzBXKSIsPzhkdVJHajwlRGBHcUBibS8vKSM2YGNuQDtoLG4zRyxZQjU6bW8tXyxaPE5ebmclOD1WVSoiaW9eX2V0Y2krLk0xRWdBKD4nS0QwJiUkMTtdMlo+OXRDJWNLblBnLygrVFNUdSFjYCtFNiJUTVlpQkxeR2kyMTo6bFYoWWEkPnU8JSdRVy1SbWJNLWJkYlYwZFdlXS9HKCZXbD1EX05QKzVGQEFIQmhNUWleW2ojM1tCYTReJmVsOVA1IzBMSDJRMz51X2hdcXRyJSgsUU9SJ1o5Q008PkctbGA/YSFyLShUT1Byb0BqRERNSCQ0QWszPCxcaFdFaGo8QmthRVZEYDtSNDxOXzw/JzxYUnQpLVo0YT5jalxpVVZQYWo1QUN1SFg6OURTJERhXjw9ajAxYTpwT14scks0R0JhVjopQ2xuOGFyV0xTQjxbNi5QY2dgJFYkRjByJSpUZSFnIShRLUpvcC5yXFJxUERdKzwvPyZCJm5wa2UxKjdAOWMxU05LPC5zNzdpNzBBV2NpKHFFXWc0OjcnM2leUm47XFpqLTI1ZWBLOS0+V2gtKjJHLGpeJklFb05EIXEiOFs1XSRWP1NSNF5DUypMPmw5MkQvcm5QT3BfKkNEOzw0ajtbKF01WFBcOUsiLCo6KjVqQUhBIi9gcTdSJjZANlkpI2B0aEZZNy9YRSM0RCg6bzsoNXFGbDUnaGk0Ny1baFJaUkhsW2goIlQ5dHNSaFtvYCdPRT83U24qYklvTE5raWpYRWVUXEQmNEMtNCViL1csZFNjWm5IXWxgLmNYQWIwOS0wSC5fXyxuZ045aTImISpaYic+YkxBaDZnWUx0UyNZXU8mJUc9LWtDT2prQEQ6YGJZQ1g7TFtcayswPkgvK1QzWW42Y2QwdFk6cFhTMV5XVUBvN21DNldFPVcnKig9OUkjbUU9QWg+Okw7aiMvXy9RInBvKTIiTyg2XFBaYF9yJDg5XTdcJVtqbmVSTiw8YUZadU4yXmZQVmBFSmonQUxnX1dwXlRfZj9BPTRjUFlndVdRcz0oT05HPFNEbUIqXiVwcUFVVj1DJkIjIyVdWDBmZScrXzhJSV1fTWQ3QikyaTldMGEhVShAa1xTZCg8MScncSdhR1k+SUNMSDovbkpUaDosU0FVOEQqTTs9aj5KcFpZPCNuW0VbWzZDIXR0MihERC9iRmBbPVkjWC9rVjxDIy9RTWc4YmFpYWooXVZvMmhDVjghbDhxMkU7VWF0cCRNPCt1WTcjNV9DJzN1XWhjYDdPVy4sNi4pZEpaKDNHYC9jLXE8YU5ASmonImksNnFsVz5rN0Y+RV9sR1Y8U0VRVzUyYC43V2o8XUAnQSNCUkktY242T0xOPGosay9dXCwrYjFZSyVMJSxqVFBRSW9ZSTpsSWVCUis0J2RrMExqVjBkcGl1Uk4rKzUjLzEmNFclWyQ0LWk6ZVcpIzArWS86ZFQ7bHNMcmVALGdMQFUoPkFERkglPXU1K246bElzIkRkVG5TJC9ZLCQ9ZnJGKDEldUByV1UwcW0oKn4+ZW5kc3RyZWFtCmVuZG9iagoxMiAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMDgyCj4+CnN0cmVhbQpHYXVISmdKNktnJjpNbCtiWW82aT1uXzpWOS1uNyMoTkJtdTsoR3NYWk8kaVYwIistaWhmbVkzJzBCUy88SkAubXA8TiRnbSRUWGNiQ0pULVErdThcQCFgMEs/UGtJLF9cIlJvLFJiMmxCQHNpXlorNmRwNy9QYlBpIywiOzdpQ19eMU4kYF09O3FbJ1A7OjMmTDZLRSskViknKlsuTmlwO3BSdVc+VlArQ2FOIUdeaz4nUilJXjAwcVMmWD1cMSg3dTwnZFs/TCQ0PDdrNihHaFMzNmQmWkxkRzxgKTZRJzJCRD8xKyg8I2ZsLHNaZ1chTGBgImolOUBCJkpgaltSI1FITGdIZDhabTFHQ25La0o2MmJlZSZsViZPW0hPJCMlQ2JgYVpNK25hXztiMUIpQzpWLCM8LEJUbkA6Uj8xNG8rIjc2SDBgW2E+NlUwPC1OYjE4R0U1S3FQcDFJIkA/S3BsYSQoSz48dTAqLSVVaD1LO087PTNqUDVAby9zQHVbRCEjczM3XjRaPzgiJGNPQ1lfJDotK3MkYyZILllIWGAzX1ZXKjFTInF0QCNbUVhILnVPOFgsciJHXy5VYnByS2pIdVg6YHFvSSgqJzpfZDY/OjhMajU2SUZqNG4tLS1dWD9FODg4XyhiVDw8ZitbYFIxUTcpUTNSY1prY0dcJlduP2NHU3MpNzZyb2MiJDxmVjlnVygzNTgvPFJYSlBxIm9FNSRKb1M9bENiKDFDQCRxSitJbXVZRnBbbXBTRigraj0tQ15CR2RMQGBqQzE6M0JeX20vMUsmXWg9MUFuZlVESzNmSSxiOTMsVWhENFRDRTQyND9IOEs9ZiNvLS5FcixrIWdLbkQyLTknVjNlUlg7Mls7VnQ8a1Jya1dSXUllRiFkRT1KUTcuPTAjOEs2VnFXaDQkQFkwT1tNVU4qVjZIZnAnYFZda0YpW1RPSS8wLFRWaWYxaWJcIiU4TnIhNVkiJyYhNT1maVgwcjhVKz1lcmwvOTRXVktrX0dUVk0mNlcyOCcjUzBZN2xVO0VLSUVLbF5KaVdGayVgSlhnJDpdcyFtcihqSTJTSCxsX15xbi5sMGJiLzVDZWluNE1iO1U1V1FjSmxSXypAVW1ibTBsLjtYS2hwR0sjTV1yYzVNYTFHMEQwVCVQaE0iL088ZT9SUUpVPmQqXitOREhfWHRELWUwJWRdW0xvUV9BRUtBOCtvN0YqZSVyJE1vcSRKY2Q9UzpbOW5lXGpWVnFVK3Q/XWxkYWM0aFUkV2lGKWY9X0AyJDFUWmRRKVdHbDEiTGFJOUlSKG5vXVlyb2NqN1k8JmEmdCs0L3VMaUQnX11zaGVpY2lfZS0kQV5zKypdWV9MLikrajEyQGRPNFRAP2IoOXNrN21LY1hAQUU1YDMuJ0owS0BUQT9bJGtNXU1wVj4nZSVNNzl+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEzCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTIyIDAwMDAwIG4gCjAwMDAwMDAyMjkgMDAwMDAgbiAKMDAwMDAwMDMxMiAwMDAwMCBuIAowMDAwMDAwMzg5IDAwMDAwIG4gCjAwMDAwMDA1MDEgMDAwMDAgbiAKMDAwMDAwMDcwNiAwMDAwMCBuIAowMDAwMDAwOTExIDAwMDAwIG4gCjAwMDAwMDA5ODAgMDAwMDAgbiAKMDAwMDAwMTI2MCAwMDAwMCBuIAowMDAwMDAxMzI2IDAwMDAwIG4gCjAwMDAwMDQ0MTggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NTM3YTE2ZjE1MjgzYmE3NjZlZTljNjlhYTJmY2Q1NTQ+PDUzN2ExNmYxNTI4M2JhNzY2ZWU5YzY5YWEyZmNkNTU0Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxMwo+PgpzdGFydHhyZWYKNTU5MgolJUVPRgo=","04":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9TeW1ib2wgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzA3MQo+PgpzdHJlYW0KR2IhU24+PnM6Zig0UEZKWEphbT0kKkdUTWFyOmVzQjZWaG1bUmtoQ1pUMyhyWidGN3VZdTk2WjEzN3BCPW40LiYsVSI8SypbanNrWyRFPC5lJTBwMTI/PUpAOEZcZC8hUEJHaFJzK3VATCFeJFpBUVVYdEtUIjcqbWl0X0UzbTtQS2hlKGZYW19aNDRpLWQiM0NzK19iJWguVGZZJU49RTQtallDVFZiNTlePFpvKUU9SjZvMk9uL0IkKClcU1JEZ3NaViZuMj1MOD5DYyJdYytjM3F1WTE2KDU+PyhzUnBDcHJpUF0rOStQKUcnTytjIl1wciJFLjBdK0s8bj9kUVRtcmglWWpLQ0NjSyQkcVZzR2xJX3Q7Tk83aWEsUTZUO1IyXzwhcV9TRTxjUisxaDgnVFlRcGRhInFXQGA4LmIiV1JGZUYtWFdCaTZOWV5DKnBmUkI7MiFSOGJcWHRBQT9vaFpwUDtDVmBrLjVfJkY1cnAiV1YhMFgiQCtcOVhZLDNvdEIiY3NpY0s7YlsyXiwuai1JOVZkOF1Tb0hfX0dlRCtsK0MsQG1DRHNROyUxOVNDbm1VcC1eOmw3OmFiMU5NUEFiW2VsQmkuI0U6KVxCZmo1c0pMbDJXRlc/K1xNQDRsbzJhcUlaK1BIYS1pbCZCTWdTIjhvR29qQicuXDk4XzEpa2ZbMCplVzEtL0UxVFcnbWY4c1pbcS0sPmFNcz5VMEZIQSk4OGFcYj0/XiRBM1NPbjRqKi1eW2NSZHJEY250Lms/SWk/OiZPOz1gXFo+S05qRD8jYkFoS15bTjEtTEhdMkoyZ1EiWEtvQkc5SFFZXGdGOiVvS1taKXUlaWYkaFwwW2wrPjQla0ZsbjI/TD1CJT9RaSVZWDtga1kuNnVRQC1xV0cwUDh1Wi5xPGtOLFlhTF40LUM9LVdVVlVVKjQlX2tASShhTzBZL2VLTjoqKEtxUVNTKW1cLl9tcSdnXjRrNmpzSW40QDUkL0VKUFsiNVpbMk48S05tUiNnNCsyYzJwNitkITxeQnVdMy5sTGsjSyMxT3VINjo1c1BgXHIjS3AoXzxvXUxpME5obW5YPjMjNjVDYlxFb2w+YmhXa1BbbzMwYDAwL1ExZkpmZlVfJjwxVGA+MWRBbDE+PktGNEskVTtEKERLb2xKMkVaKFxrK3U3PSgsci8+Wjc1QDAtRjo2PkEvXWxUMls3REYoT0pgLV8mJEBrTTYrMTMoUysqWSphK01fQGlBJEVjVklVLChAWDM7LWRIJDpDTWRJcEVNJ2JXcVBdSzdUcCxZTW5XWiFVJCNfQU1qUHNDXjdgLD5gPyI5WywlbkNUaD82W1gmIkdpJU9SQDNGZWBLT1dCTW49JkdnbCwsNVc7YWZYP3B0J0EuRmllOlZPTWRtRmhoNmYkbXRsayw0IUxoTStASkVUWmQ0UC44NCdIbj9YV00mUCh1PUAyPlQjZWZlakk1VS1zPVBrQGQ6XSZyTzxHK2JlUm9TcXNuZyxAXixfV24vSGNSM05QXitAQiFxJktQYEcuNlxDYCI8UVJOQDUuV1lrMkohKW5Lbmc3XS1kbUBtTj00SDVUa15uaXUvX1xlXktvaCljOEFROWQ6P2RUVkFdKTNYWD9nS0Vbc09wVlhsKio9TGpKI2BCbl8lViE2ZmdqOUkwQnAnXmkuK2JXXzRRNURwLGA6WFkzbEhDWyJhRkxaJjREI2JDb2pnIVRdSCJJSk9JX1E2MVZcayZbdXNdTihnQDApKywhb1RGO28wV1VwP0JIKC0iJyRZNWRSMlRBWDU6XCUsJC1hMFwmKz5cO0hBM1BMJCtuVFMzPEZYKm5oV1ZsP2tYSy88LltWMHA6KzJtXCJwZ19eOExpRGFVY1JYaFhQZmpNO25fKDxeXXRga0RjbTk/JSZidEg8XFloXCQkc1c6cmE+K2I5WmNfQGUyZTlzclEpPGovQC47U1Q+RV85JSxFPXVZJDVEPVFBbFRANWk1XmY5VlE3KCpYYGEqOlI0VkVeZXRcMztNVGpiVitPSys5aUMhaWcjaXRnaCh0QEBoJSVYc2ZvNDdEKkhOOiQ+JU5sdW0wVjIuOV9ENEVwIz5sWHJbbFsoOE87QnBvRW5URGNhcCQjNztaWz9fc043JmJfZWRJJ0NPQCFtUl0/bFw9TFxNbnEmX2BqVDBwMzkjUSl0bGkpRzdJaV1LIWs+OjZxTDJacFtXTjIySkwwUmVqblMsSSxCbF5ZYG8nPC8qYnE6TlRRLClhLlJrO1VGYippUyJcbWVsc2JzbUJgaFxLWSwmUSxfVl9JYiNKckpoL1FbN0pwST1zRGQ9Nm5bX1tZaD1oS2coQGMiJk1faUtAQyRPWFghPkpuL2IyISVxRmBCcCVNXD1EJCtnOm1ddTVKRT9zbTtWV1NOaD9KdTIvO0pgcj5MbF5JXm5XazJpUmBSV1wvJidYVmFMIzhxR21yY1VfMCEwJzVKUW5LJnJ0NV5UZHM8LyFSSEAhJUBZLEtoT2dBWSpVMVpBdTomJ2hgNGVwKEwlOCpRJC1bOG91LD4zZUhJKGJXPUwwNiUkKmNqSF0yT1dJNkJubkdoZm0ialBSTVFuKCc8SHEkKEwxQiMhNXU3RnE8XHIxTTZlaF1kVzo2PyhgQClwVHIuVyZdXmQyX29OVG4raW9sXi9Tajc7SksxclZdSyNBQzg4ZCJldSdoXyIkRXI2U2JZPk5XWjJvKjxUbnBlMC9uLUQvZk5GbTtvQm45NnA6UzAkNylsLEYoYj8sa1E+YC0uaS8maXErT1dHRlQ6QzRVMDQ0cGZ1UVNaM1lXLCkkKzglTS9wUnRbMDo5T3NwTTEhO0YqYkMmTXJOPWNpOTswWSlqPmIocWZkPWgmZjRrNTFGKEtcOk8iMTVWPDwvWGdaWVEmbCpqRVRtNW9jR0YnQjgrX0otQ3MvPCdJL1hIRyEpLDpaJVdVW1kmZTtoNHJbIktCUycmVk0pOjoiZTo8SjdIJCJbNzlKVG1GKkliUFBwTCF0InApMmBkR11CVFJMZEFdSFE6a011UUc0RVcvTSFGPUJYX1cyOUdURlBBKj9WKThXNi1qUiVYUT5qSV1NKU42dW1YTTUiUyVBTzYlWCdeZ3VxRDlJVkFKaXE8PVg+L0AkbkthWXIyKExZXltULjtsZTNYcnA/Q0lRY2YvITkwY0ZEUykvUiQ+KU5oUElja1NeTXA2RCRbXWNTMjYpXipaRkhsR1paNDgySHFrL1YoQnBKT244TDIsYitwUSJFUHE4bGRZXkJURVYpbC0zYGVkLChaKVNBaHNiT1s9Ij1KbVslZ1lAIWpTcVcvVHJoYFhqMDYwOSY+Q21EXm8+QHIsOXA9PV46NyUmbHRRXVVrSUtKajFgYG87YlYqcFNdXz9WdFNXNURuVC1uOTlJWlpeZSZQK2pYVWNdLU05WWojOFVEcl5gIzNyP0YwJXJTNytubztRJUQiJTBQcm90VXFgWGFRamdWVUtwK2U3dUhWKT0pQ15bb0QuMDVIZDVHSHBvLXExKFIxIzQ7RDluUnFEZF9GQkgmck4yJSZjO3FWKUc2ZlVkQlgvWC5rNyZTQ00zImJsJWdIOj9caTVKcEc9Q19KVEpIXzdULXBmOk1ocGwmJU1APlRlOkVvRjltRT9TM3MzU21jYiVNZGUwYl5mTC9UIVopYWZOWSouXEg1aGdIQkdhaUU6OTlpPWpDTidWPV1lWiouVVxQZWJgc0kjZ1Q7XCQwUj83PSg4Qk5OYnRvQWFELiFnW1E3YT5JSiVNLy9vUSZaZCVNaDs9aWBfMyUvLjVvI1BuOmIrIVFuMU1iJElAbSpMRDxrVVNjTnFWKG1TVU9dOk5GUzA7WypLMThhVUlyXCVUZz1jMSo+V0EzU1cmSVQ1dEonXzBNOFRFZkc8S11sNVEpVEw2WCFMOz5gOzQ1PWlfY2JHJ0NQb2czZlZxM29xPmJ0SGZAIzAoTydSLFUzXi8hP1RzM21LMyhIMCwhTGMzWClBWzxrVjMxWD0/Z3M9NT5hNk1ILTpPYmZqW2xYSz07RiVrVTpVOmVeaTk6M1U3cWQmfj5lbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDExNzcKPj4Kc3RyZWFtCkdhdWBSPWBgPVclIkByU15zZT1tPy43ZFZNWCJFOFVVclskZG1VTig0LUxJYVE+TGJUMSIiQ3VzKmQ3PlE9O0FoVW4tIVIqcz1rSHBdLFthIlU/LFFJPjFzVltmT10rLXI6LGEkRSwnS0pyYWpsOV5YNzdkP0wvR1QncF5oNEFORUw6Y3NOZmAjIllhJnI/ITRsP2A2bThnUUsubFVjdXNRaWZbJGAxdGI3KShyMyM8ai8qPWFKZy5GUS5CJDducyg1QSRHPm9ScmVXbzM8JyRUYDVUJEVTaixGTiU1cDFza182dSxhZ1JmNV5DTlkqQkw0WCxjIWw6M2pgQDc9TF1uLSdqZllIVU9mVSpAaikiWlpRUGYhO0dKdCkhMF1qPCk2cicrKmFqV184cldRWUxLWFBdWj9aK2R1bnBRbDNWXDojTUUjUkhrQU1IWF1PbEo3LDRcP0ZoMT9zQThKXmJsSFtXMyFYOUZQRyk7XikrK2NxT11qISlDdWJnNTReM0dPQDJaQ0FjOSxqOm4+SlomRG5BNW5DRiJyP1o7W242OHRMLCRNW2YoNTFKUTpMTFJjTm9KMDFubjQ9RW4oQCo2JGhyJDk9QDFlOkImV0BmMlo6Km1NL2VhayhiXVBOMF9LLXRQMldebjZqZiVsMXIiU2gsSEVnZk4uV1Y9ODdQJ0djPlEhSEdPWT5USlFUQUY7KjwnOUhpWGcvOUItdGpnYGpyM3BhUipsRSRWYT0nKm1aLWdRWnArMUIpITUtLzpIPnRyOW5KYmdHbUYkLzJVcSg3aTlRb1Bzcl9UXjVbWlZIaiYoXGFhZ0JIJ1xsYCkmdDg0Izo7RylqXldRM0JPXkBrZj5sLTFoJVFEQzhaU3JJIUFSVEVMZjpoIWtdXF1lOVdEanF0Pk4lWFBDIj86QSNzNDZNcVpGRTAiLmlLTGpqZmZrZWA2O1cxRiEsREVrYGIlKXJlRVAvUjp0Ukw9Oj0pXFlcZFciaFQxaVRnUCViNWFJQkw/VEFtakg9ZUJZcXF1blBuZUxMUzMrZWItNG5ESU9QQnBoJ0FHaChyMFghNW4zWm0nWSE5YDc2LzwnMEokakJgJl46Um1GYlowXkNFVWdxaiddcFViNVwsbE42VD5vdV07QDszNCNoUVA/SScldW41ZnRjTjNUMSRDKGU1VCF0cUFxOmklPF1pXjBQXyNjSDtTJkBhMmc9S11fI2IvNWRNSGNsIUMiSFdxay9DKV4iOFpbVStqZ1AjPztlMWszIVkjTy42K0c8RiFHOWsrNE8pKDlDXSlebjNAbz1iLTlCSkhiakRYS05xQzIhLjJkJ0hWQyUsUlE8ayJhUUNccktKSXFRRzlBZFxpal9kNClOW0djbVVLK2dOOkEvcFJKSkUoSSxIZHVuR2VlV0JwL0o0VmNdREdrOXJhQnRRPXU7JlFsSWI2NDAyU2s3YT1GWFA5K1pKcmo3bCJadTNGOSI/Z15STC5BQmplPkVSL2BrQCZpLWFQQS9AUEBncCJjZD4nUWpxUlVaU3RXIVspakBoSTAtMkIvQWdJdE5pQ1phfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAwMjI5IDAwMDAwIG4gCjAwMDAwMDAzMTIgMDAwMDAgbiAKMDAwMDAwMDQyNCAwMDAwMCBuIAowMDAwMDAwNTAxIDAwMDAwIG4gCjAwMDAwMDA3MDYgMDAwMDAgbiAKMDAwMDAwMDkxMSAwMDAwMCBuIAowMDAwMDAwOTgwIDAwMDAwIG4gCjAwMDAwMDEyNjAgMDAwMDAgbiAKMDAwMDAwMTMyNiAwMDAwMCBuIAowMDAwMDA0NDg5IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDcxYjg4YmZjY2U5NDE3NGY1MDI3MGM4YmQ5ZWYwZDM4Pjw3MWI4OGJmY2NlOTQxNzRmNTAyNzBjOGJkOWVmMGQzOD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOSAwIFIKL1Jvb3QgOCAwIFIKL1NpemUgMTMKPj4Kc3RhcnR4cmVmCjU3NTgKJSVFT0YK","05":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9TeW1ib2wgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzIwNAo+PgpzdHJlYW0KR2IhU24+Qj85KSg0USJdMyk+QW9DRCIuSUNNSidvJ0tfXkJQRF4paUFoLik3XyxBSCNrKj81PGVQcSJxUy0maEQvWy9iYlpXMmk0MlUxS2BdMEZTYkRASFtnSW91NWYpP1JSP15sKCxbKGwtM1FSJVlCT0duNykrI04kJ0VXaSUuImdOSDlsW1ZdY3JlZXNLOFopMlNORVlnUiUkKElFVzM8Q2k6VzldKGxgXTdGLzJAOyNMN2JDTk1rLl9vImBBPWJsMjZDMVliOSdJZFU3O0diaShsQGJlUz5zVCQmXSV1bGddYFA1K1ZdUHJcYG1kPl1PYCJsJCt0PG5dMTFzWUVRO1YkaHVFaVIoV0Zob2B1byVALkZdTXApL0EyMU5MT2QlKk5uNGAzdDUhUicpRy5hVUVtOVtBcDBtbmJ1Xy5KQEJPJDtZVTkqOydvOWtCPjBfU0MzPzxGMVtFIy9eOi5kNkNSMy5MIy5CM2YiPmFjWlJsXm5SbWRScCctXUBdOi9SJGJhMlplNm86OmFkYyorIS9eayw0VjM6I1F0W1g4J2lMbmNNKlxfRTpqUU5rQWJmQW5gWD5OQCIsN091VjYqUVpvIUhwI1hkbFlCMSVJWiE+T24+UikySz5dYDAkbCZFYCFOJDFZS0JbIm5BYHJNK05sSWw7TGA2KCJpSjtOc3JVNmpTTWY1SihRbTE6VWE2RWx1dVtvMT1OMlsxInAlKScnaUlTTDQqITA1Zz9ELl5cQT1zXjQrKEhXUXFiXVMkZEVyLCtbSz9AV3EhOiJKPi07Tl9CNlVycVYyN1I2aVVGVVE0OWpQNXRMS2k/XG9BSnFecUUzUWRINjFtanFFMyFQXCIvPC1DcXIuW2hnLT1lIzBhdW5lY1UsSClWQTgwSk41dCVgNz91YjJRRlAmbUw3cHAoNEpcL1NWLz5DQDYxLSkhSmBfOlNWLGReRCIoc20mWTdhOlQ/dGc5Xlg7L1VZXG4uKzoxWklkSVpqTjknJVlZNi0lKGVcRkghdV5ILXRNby07MzZDW3VfMW1EbjVwNSJZV0dIUz5gPDdIWTx0QWdcTzBjcSFKLGJtS1MwTjZEPDFcIixoJTJpVUA/Z3BENk9NM15nbjZSWCZXUFZ0KFZ0bSlNdFs4TFY4Lz0rNTYjQnFoRVRpdUVUPUNgakwmRzpaRjk6S1gsWzIzaCYkIztTR3NjYWZzMjkxN3EvbywibyEvRTM1aFg1IS1fTWx1MSc7Jy1YLCVnOWYmKj1UZFhgPmtcMm51bSleIiFsKzI9RzooIyRsOmtuOjxqRTE1Z0hcUGIuaDduUVVmKmNhcSpNTWFhXUEhJSZVbSo9UCxOX0MqLCJobV1cQ1otUVcjSUI3Vl1ORVs2aUlfV0UwQkdFYmo0LSEsQypiJXFbYUVKMSMzKmskUTZrUFsyPGxxJmR0Oz1jOmsvVz9bQTdGaVNtO0QxXyopLzgpKWpZPDk0KmZgZkxrakwiYjIiIU5uO1ghZzhiQGxgPTRaXGhsaCpfKHRcJzlLbmdVa0BBKWdiSnRQO28kLFVpcChrOG1uN0xiPzJwWjNEOjIkRmc3IVdiZDdRVWk5VXIoXExFI1QpPzxDT15ha2dzL2o1Sl9SbFV1VSNkNW5CYUdoS2onbWF0J0gtc24jYiJMaXQ/UjpAZyYucywxNyJocnE3XDRqTT4nZkw9YjI2clk5JztgcyxbXmIuOyVJRWNONUQzYzBPJnNFMFA7NEIucVwyUCNJRi4tYTRrLzxqLyxiNmheNE1wSGk0U080OiM9bCRdYCUyZCQ3Ky0mSmhQPHBMKXRqJSJkMSM2KlRcQU0pKjM6ZWRITiphSmpaS2hBSjIlaWs1Pm9HKDpSc1ljaEFnRUo4bEMtTjU+cGtLLEtBRS8nPCUwP3VnNCdyc000U1VsbllnSEFIQ2gqKCImMkJtOTFEXGtvYTwtbCxjYVI4J2EzcTwuKWFwRC9QQHEycm9DaSZBNTEsOTVlRkAhMTgvNkdtZGJiZ2FEPyxydFAvNy5LM0N1I3BGJCsmRzRAPiFzbmpqKmdtLGdJKUEhMFNjX0Q2JEgsOVNwKCdoRUhRQEw8PnEsKyNDLUs/aVxFQiYtMjtiLkRrbCFYMGw2KDhNVmFcXnNFJUVYQSJta1VLVEsrOjdsaEBgKy9PbEdbS0chI3REVzkydTtBQXJOJEA/V2AkXEghYCorRidnKnBNYWI+S1stUnIjbkAoPzwiR1BNM21KYFxwLWEiVU03Rms+I1w8TlxYUlVlM0M7SVRNazhfdD9TKTI2IUNhWHUqPGJITCYjcmtoLCtJbks9aWUyRlEmcjdAKUk6QEMkXm1Ta1RlVENDdGJvLCZHZ1NoLy8iUT1jJydpZmFxI2UoPjVjOF9JYkFUR3RXaDg9c1FML0tbIV09Pi1MbzInIktTSmdiZmpqJE9WNj9LXDZGRD5pUXIxMEY0U11lYjJhPksiQENANWRXI3FlTTRxXEsqOi1tYER1KlNNUWxjYl9gXlhxKlthcEIjaDxXVE8uRykmVXU9OENgJVZvODZCWTJfal0nUChXKDpXSywpPkk1NW1aPUxuNy9AKyo1YVpEO2gjMEVHWzhqJDkuanAyRDU9PiQ8WlNIO1lUMXA7TCJkSE82Yi9IU0FzWXU4N1QyTEUzNCxhZ1sqSiVwaC1AKCJfaSYhVDtedSg0ZTFtT15JJExGNVVDKldWQmNjMlpuUFlKS2JLdVBIXGc2YSk2JCZMVythKEA0Oi9lLCtdcTNgUiUzLV9hY1FZdTdZMmwuQzxgYVtKaj5UKkRhdU0vLi8oT2ZKJ19qVUI9TWlUJFZAMnJBUVVfc0FyJW5GbTxNI0deJWxwOTI9Um5nX1tybyk9bDJYaThGbG0uLFZSXDxsOEMhTkREOm9FOFwkVzlNaG0/R0Q5JWNiaDpxVjYwVVsnWkRyPzdMWEM+YnVTJVphUStCTWNWIU9yP2ZSKVRKP1pgXEhaMzcjZTJuPylxIjNSc3BrWjQhKCVxNytyNERnZS1cJSsvZWJBYUlRL1hMXz5mZihdcFFnPSloPWZnOEttayM0TFM2XDJfR3FCYz8mSDdgVkpzRFtrUyJmOERzbm4icVk3Nl8lZWkvZmZVOl08ZWNmcUFBW3E9QjRvNjg8SiluWiMwOis4RyQ/Xzs8Lz01YSdEdFw6KEtdY1gtM0tGIkJoIypDNWxzQkpAOSgyRS5AR1BbKSIyVUZaPz1jTz1wRzZfcXNgVGIodTNsXDBddENfSS1JciVvP1MxVFRSNF8mI1IvUm9gUDJRSWAkJTksWkFdKUk+aUBaJSckRXIjW29oXzY9dVUjT0lJdW9jQ09URklRRFUwUkhCZyNhaicrcGdlLlM7S0wxW2pFcElbWFw6SS5NU0FjWEAlNVdyaCZ1a2Q/ZGxQXzhfbysoTjRZXjIxNGYhPTVJIUora2VkN2Y0WFFYYXRgc2lyNzVZSTEmMFJYTGQkczlTITNcYSlCYml0P19qXF5dV2VET2pcVmAxMSIxM2FcWEJfSmNkMHQ5V3JFazkkWmlqdCstUl4oLUpCWWBwRElwOic5T2xcQkZmY1Q3VTMiTVZVYVZNdSoxWCpqOmttXVktQCRKcV0kQzRuO1poX0cyR2txWiMvTSZrN1ljb1NyPzRQUXE+O21RLTBkJWtJQltsJDJOQz5qX0ZtbnE6ZW5vWEY6XCw6WyNsYUY9ND1OTFsrPD8yMSMhaVU+MydXLUdjSlZvNTxYSForbkJmZ0tAP29uUVIvciI2LjZOKHNmS1pSXTZdWk5cTEluUiRsSDZLc0UzP2kmMS47OC1BWFxnPDYjS1IxLC9LPnVJJGxSKj1hLD1MLyI2PVY7UFNCMjRVY0A0KUlYZT9GQDhQVjgyWjJoYGVtIzM2OStwOWMlT0ZgSzZNKWdXYU9aQUR1Njl0TWsiO0Q4WihQWklqWDItJ1w2bTguXVpIVW0yZW07VTpJL189TENkVm9TMigvajFcPDdIaz1tT0leX18hVE04XjhxLVtvLFtwVj5qJDpZMkBsVUxLKGZbZyNAUVVPPk9yMDI1U01sQyc2P2RvLiw7Z3U8Lk8uTGlSJWNfPnA6XChSY0RiJ2RrSGhhKzBEPnVgZlEydG0kPmwpJkw9LG9UXjkhciInMGU+I0g2L0YpSkRBIytrWFEsOElFYFJla1RmUTpUZztOSzZPXjhhSTkhI083WyhNPztoXmQ1OTJMRDlJckFRXHBoUl8mKyMsZ0c8MEBqXXReJn4+ZW5kc3RyZWFtCmVuZG9iagoxMiAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMjU2Cj4+CnN0cmVhbQpHYiEjWkQvXC9lJkg7KilFTSQ6QEJQPE1CLkIyM2ZWSmIhOzVhLGpgInA+YltNbWgwV1U4KyZkbV1ZTUZEakZpb0VKR2EtalZSMCs0USJ0OXBEYlZBR2dZZidbSzhEckA1PVpFKTIqKCgvb2AnNCdnQDtHcVttWyUscSM5IyNTKkhhS1I0M0pJQ01yUFFWcFRcI20qU01MVkgxUFAhY1lwVjc9ampcK0dKSFYxOTUsYT5ELHVJK0teckRGM2ddQy9paGwnclVVOzxTREReLk5HbDkkbyRRNURdTmlGIlkoUD1HQ19HQ1xdNVg2WnFIVFUiR0VodUMxKHNzUUU4Y11QUlJmVm9KTTsvRzg4MGZCc1RfOjtXaSQwVSFBUVU/LDNnQCcpNVNLT2JPZ3A0U1llS11NTSVVWDBXZGBgZGFAMi84dDQrbGNOaTdgXlhzKT0kTWs3JiouaFFlaltyLHJgZzMnXWlxUDFuYlkra141ZSNpbTBmVVhqRGQhR1dOPzMycURdWj0qXCo2bD1Pa3JgXmJsSFteb2I3cmthJWQ1SG4wQE5sKkoyLVd1IUIxLV5ZSmBZXmg+Z10jOXJAV3IpYCVialE4NkxJal8oMldvMys6OFQhWlwrcixwPWJUPkk8LF8nO2knVDUoQmJhYmovbFxPTj09JCEqIkNFb0FfWko4QU1sLGxRbCo/bygsaUJeV19JRE1OTm5lZkloc1dJUWdWcTQzbiphVm89NjYqb1FYQnM8cEFpZmU5QTpYci5tKnBpT2NCIlY7UGU9bjtpdEMnaFNKbG5vLj5eWjxvKGJlPlxyXW5caktiJ1d0TCY3RiMwRCNxSXNQXD9fLzE9W0M0VSYwIiZlVFV1MTRGPDY5IzNIKTVbXjwsMUpQMUNrcV47MGJpM3JySStwYjtkMjlpNXBPLUE5WElmM2VfV3M+XTFPaWlRTSQyOVVgb2FzLEY4LychbGZmWVBQbzYkOTBqKCVXQko1WEJzRkNvZCRJcT4/Ml04VFB1aS8oYyZTaUlISzZsRD9DYjFcM0ZBJ3MmbEEpKTtmcTRuVSJtLz9wWGQyY0JrJTZfPTQ3QE0iO28jM1gqLm46aD5GV0csQUNgRXJ0NyhXTiIzKlIkcW1dIUdWZCVDZCRFYGhYUHBTTzArZHFnLHRyQTQhUzw3K2FcMTZacjcpa3IybTsuUzAnSVwiUSZoLDRpSEw8bW5rcitIb0claW1OPGkxY1RsJDNvdUg8KVhSMlkiViFRT1dIZ1olJjVSZCpdMStPIlhZQ0xddS8kNzcvcGA3P0koQ3Q6cVVwOjdNckUic0VELD5zInEiYUlmanNDMDYmS1pnTT8lQT90QFM9bnBYajFxZ15aQSEmUnBwKlsyUVBrYyg5XVs4KnJnN1knXEs6NGBiOz4qSkRJXzlSJXJaV15ga1NyM1tdXTBaNy0pKGc8LUk7Ty1TbDw6MCFcVC1TJlE2IVRCY0UrVCZGYGVuPmZkcnNhNGMzVyRGX1ZAaGNmLi41R2gkX0g2Kzo0KEtEZG83V19DMFkpRCopQWQ8NChmPXM9czk7KiYlRF82OVVYdUliRWZjJ1RFaklIR1UuWiciLF9yVFwwRGh0UiZFXDgzNVhcQ3BvT29PNmFeNGwlZUJtQWQlYyZeXk0iXVgpI1hQbmNSQjV+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEzCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTIyIDAwMDAwIG4gCjAwMDAwMDAyMjkgMDAwMDAgbiAKMDAwMDAwMDMxMiAwMDAwMCBuIAowMDAwMDAwNDI0IDAwMDAwIG4gCjAwMDAwMDA1MDEgMDAwMDAgbiAKMDAwMDAwMDcwNiAwMDAwMCBuIAowMDAwMDAwOTExIDAwMDAwIG4gCjAwMDAwMDA5ODAgMDAwMDAgbiAKMDAwMDAwMTI2MCAwMDAwMCBuIAowMDAwMDAxMzI2IDAwMDAwIG4gCjAwMDAwMDQ2MjIgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8OTgzNWQ5YWE0ZjdmNmJhZjgzYzIzMWJiNzRhZGJmMjc+PDk4MzVkOWFhNGY3ZjZiYWY4M2MyMzFiYjc0YWRiZjI3Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxMwo+PgpzdGFydHhyZWYKNTk3MAolJUVPRgo=","06":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9TeW1ib2wgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzExMgo+PgpzdHJlYW0KR2IhU25mbEdoOig0RmU5Z28kKyRUYi1qSk5FKVBhWzVpRStOJU5HRkVDSGsrKD4nbmUhbXJoP2FcOmdWaztHU1VKNC5oXWFPNV5jWkBxQi1wJTVlcTVldEFNLj1SIWJKRSZpa0ZBQD9fa1JXNWBNYVJMR2NNQGNRJWBsO1xiOkxzSSohVyJ0PU5uKVhOXkwmZDprbzlgOzRmVFg9dFYocUtAbC5QSlwuTjgmX0RSWUNhOVhKNTlBSXJDdFBSZmNuNiowOlI7L2EvcUFCPjtpVyFuWHI2alpgPD0iZHI4SGJQOkhyMFVKYUw7YFYmbDAjcUU9J0BmIjpfLElzWjJGUWJEX2FnIiEhJWQvT09RKzNlT0JuP1o1WnFMUVVrcmV1T29EVjxNRzQ7QE1wLiY8dE5gUG1ecXBCaG1oZDxVbmxoc2BQTEEyOThMLHIvV2ptXGk5XV4iRXBXMlhPRGMlOzgjQkYpXzEpTm5PPSMlYTsrPEh0ZjRwMi5yWWRnIjAkXyR0c1cuYjpYUD86SVFWZ0dFcTs3O0xhTnNrbm5sImojZz5IOVtodUg7NT9aOiVjcDxRKWBzZFIqRHEnczAoNSk7bEtWKTAtbFhNU1c1LyEmXnJKbklmLi8zcUclNSE+Ji1VI1VNbiQ0WUYuQVgxay02OW1IVVEjV0FPK28tVTxJSTRnXCNddF0sYTRGOks8ZSFNOCM9NSozOz5QVisvKz8rIlBsdFxoNmZBUi0sJWxOX0hLUSxWL0IsJlY0bCxKPT5BLUJLPC44QC89czRpJ0lKJUZZakVlSzU4Rz5HIiRxSkZQVW1WbD5PPXEqQlxmbCclaVxWNlRoWmwzWSd0aipRRTgpTFtcJGkkKFUwM2opKiFBQipUJ1JOQic3aTtJQm1ZNjYzQF9NLl1QMEQpJyROVDlcIiZjbUgva1tUZW5AOjhLLztAckgiP1IsdWkjYF1PXz1IXDdYSElBNV50OWQ/J1gqbDhrdSNBbytLS2VPLXJiJTtZKkBAL0RkYCRbUGJXX2ZCcFN1b0ZwNVQvQWkoVjJhXk45Z2s7UEhpXiZMSVJBYi0hW0ZzMy5tRiI4P3NqMU4rRUVjTC0xYD8uaF0/ZitbVXJxSV0mbVxkLzBzSktrcUE0WDk0L24lZ28kLSFfI1U/SmM4ZDpBQ2NINklgWi9rLjFwXTFUWzZQcSY/Y1FkIyctTFEnb0U5bywqSWFRXGNyYXVIRkZoO0h0dSxAXyJORlBtcDwmR1RoLk5bR2FISHA+bzRsJj9tcS5cSj1SVGlPXlgham5uWCVpJTA/XXFcPFlIRjpjckFcOm42bz1uYkE4XERMVjBJXDtnKmA3TGo5bUlaT2pVXlAsVVNoSVYjZSJfRTs2VGEyczNKRUMxWyM3VTUvLU1nWilXRDlhQTpjUm0nOnE1N0lpRzlEIVhaIT9kJ0hfQGBiUmFvVU9RZil0TGM/Rj9BN0VWaU9CO19nbzYsZiZnRSRGWW1LbktvaExGS2RVX3FDTzAraCdLN3FhIkwmRihbOWAyUEpcJy5NP2wxJFdmWG5aaTZFXW8vKTgoVlRmTiNMOzQ1QCRcMjEpVSZBL0s+dWRpKVdMLGpSY0BYQUwlUWpXMkEnUUAzMVBrSkkmZltrNWVQTjlLZWJyJSMpUzUzVU1RSWFIby9rOlhrJVwwT2tkJnAsIWlGWDFyN2JpIlRHIVNxPVhcajMmKTdsaS9QZkpaRiRnZlxlTlcjV0NebU5uKFlJRlRAZEE/aFtCLiJyaz5uJVVyX0xXTnNCLUc/PDBIYkxCakMqUkA/XGRkXW8jQE8kViRWMitZNT03XTlrcCNoQGE0SjMkMnBNXWk7YU9DQ2NXYUNaOEhKOEAsJGNVL0dALC0/S0xtaGg6UG09UzxOWUYkJCFvMi1kbCFaP09EXld1RCRkVnIsYzs5SUo3WCJGZW8uNT5NZnEtWiIhY2xGPy9uci9CSD9OS0Voa1NUPHFWNHI0YUtpZlVXLWsqKEc2R25WKDprZUVIbCU9UWIzZDBpcWBWLSJoXiZsXjlDUkNiZk5BLDsiUiQxcC5TZWJuRi4yIXNhLTU6bW5kQnB0bUBMUFY6M2FXKjM0OGYtU18iKW8/QE5dQ2gyV2lgJ1ZndDdCUkwwcmNyRDQ7cC1CJDxSQnBxclJVO0FmKWZXREBFN2BSdWInYmQhTTpmRSVsPiImPVQjYi82QyVVKCZtPFsoSlFCbyNIaCgzdV0lX0liQj9CTTQkJz4vWE45S1shW2dHWTxfNzhlYTZaJCs7PTdmPj8kQStROVxYRSMoRjsoKEFFKio0OjRDXFktKlMoYSl1c1x1SD1RWmtVWl4+PEsjPSRaaygrNCsoMTMmP1gqSjxQPEhKKVI0OmFvTismKictMmpLUlxjQlBTNF86VkFRWl5lbDtfdCprJzJqcFlINDQ2XVYhIVY3LCE+PkknK3FyVio4IjQzQzciU1ddRlRSazUoQlJaXzAkZFMmM1YtZCRFO1ZqYDFRMyNNWVRBQ0t1LjBAUVdaXVwkUzpUPTtUdTNMO0ZmJUBNLWpfUSw7NStCayNMcl1FWUZqO01tQThfSSsuO00kY1AtN1lyKiI8QDcmVlhjXy5iXjtgXkFnQTBeODBRakFILTd1X1YpaDdLLDNmZ1UzRGRIVDkwb2piU1g6Z0BiKj4wTENGZS9XQywvbidwL1JURzdlNU0sQDZnaC5HW0coSiYnXnNaJyhNc2RtIStjPDctKWJpWWxjMzNKYmFtIXA/ZW9ZMmwpVmM8T2M2WTVXak5iJlsnX20mVDUmJTZHWTc2MkNDJjhNSygvUUomYEwiUEsoL0grL0k1LycoLVJyc14ub0k8OjNZXiNVQUxjXjFST1U2QT0sa3BhP1JvL2QuI1tDR3RMMWMlW00zaE1JcHBVKEVFRHJbNSRmaT51UyFsX1RoJF0ib2xiYElzMGMhPW1yQDc1Ji1FUGc6b091T283QjNRRi9nbVVSVWVebV5KXnFbPE5SLWtKR2NeLShbUidlWzIwZTtvdWNaZXQrZUtxJW1SWjs5MXAuLDhLKCMyKiJPXFtbQnMlVWIiOVtVQC9oY0FqYldJOkVbbjBRdEZUOmZtPWh0VGhLJEEsV2RsOzk9Q1VoXXElRz0sOGxwVzpKcCM9QzBdcUtAazc0aC5rJDxyYkx0Jjo5KV51WFtAKERnMCp1IUlZaCokQExEYkYyWHBPV1cuRS11NyE/KGBwJ09tViw3LmcpcS8hcFFycjZhRkFsRjtjKC0hREtLZ0NWby5SYSowS0JYXDVtU0YmcUcoa2lbKDw2ZVFcN1FUK0cxazVmPkhoPlcyQyxybWJbR1gpJSNENFBINz9BRkxeSDRtQ2dpRUFEWUU7WkRVMC9qU0ZVLXBYKkY6OmowWFZUNEJDTUJLIzRNbF1YNkJoZiJTJF9IWDYsLmFjQTUmXW5ZNGczZikiTnU5Xk1SbjEwTkQ9KlQrbT5SV0czLzBlTFA/N2RbUzJYU0pDKlJsTyFJQVwwUSpJLTxlWl5iZ18oUV0sKlQwNzhGRmI7Lk9DLWcyLCE1T3FvcVB0LmRNQydgdGo0NGwyKlg4IjwkSWxaXiowRmYhRGJBVk5wNihyNGsvNFopI2g4SmFGNCxVPElXLmhSXmMvJnJWPEZWXSk3IjdcMGRZNyI3Lk1KUi1aQWFxYlJlMzhZMGZcOi0uSyRNJVQhLVBAQCpUPyM8UVtjWkQvUkYoRkdlQ0VDOUFjW0hDPkxwbmk6IiNGMkhiRV9pKTJxRjx1XytQOytfRmhwayFXJTRJMFFjMFZhOWNJSyhyMWM4PWxcQSQtOSwuaSNOYU9rYiheVjJqZWcvJFZMNWwmaFxoakJgXypPTE4kbkxcI15KKk86YEZaWl1ZUlclUSNeMGJSJkdvZkU8T1JhWl5qaCQ5OScvPnFgQE48NzdGRmt1YUY4Lz5pclZUXlFdXDkkP3FncT46cl8tYmVecCtsWTMoQVRQY1okITVkbiQvaE0pWDVpYkFZLTFmRypKQ1cqcEQ7VCw2OFosNVVGKjwkJUtySiZrPThlNG1kTU00blZBVSJTNGtcMVE9dDUnRnA8KFgkK1NVXSpuSzNjQSg0KCc8M21ZMWE+MyJwYi81MkFjU0p+PmVuZHN0cmVhbQplbmRvYmoKMTIgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTE3OQo+PgpzdHJlYW0KR2F1SEpnTVliOCY6Ti8zYll0MjxuVlZcVFo+XCUtV1M4N2RATm4mO15UOXVLQDdsW1FQLGRmXm1qckIkL15aO0NfQTRcOkdMKTpdY0hNZSUiVjR0SUlaSEFlRGFSVzM6blM2NjIsSFJBS1YuMGkzNGtbLSg5JzpgckJQRG1JODc8QDs3cVwpLFM2NDokOmteXi5YaDVaOGgxREZHKl8vT2soLT5tbllxW2pMJ3NLZHFYc0c0SCpuayZsJFcvPT9lTV1eXmcjXk9Oc0lSPFEwMm9gS1E1Ll9oVitWYyJiSzhOMm1xJktJPD5yWFgsQD9EaE8qSzArVC0zZlNBVjghcGNHYSI/MSRYWUo4ZVIpMkRsQi0wXXA5dHIqLUU2R0g5ZmU8SUkjWG1KUXBBMEJfciFxIz1obkkuJHVxI3BdVEAmNT0va25FJlxoRTdpZExHZChvJ2FsIidySEFeTCxeWl5gbG5idXNkU1xmbUVyRm45JjZqNS03Si02TGU8MVdGKiEyNGJUaDNjZU1sPWIjaVsoLCRaXFlFdCUubEg4cFc0Q0ZMYyxcVC4scidELmhua1lYJmtAJE1eVlM/ZVcoTmlHIk5NJCY9Sj48a1FWInVALURkSkRwbXNmWz5EQEgrTEFGYFk6UCY3P01maj5yVy81RFpZVUZzPG5YIUhLXW1SImdWMypAUEBVNmdVZk9OQ0NdbkgsSzwmVyFhLS0jKFhkbTZOKENfZzRbNCdTUTFSMEUtT0A+JjZIY0wsKU4+QGhMTysmLyVJcDpjQW0+T1JdU0pbY2ghImtKQl0xYlo+OzItIWlALWU0bEpMVjgndGY7TWpIPEtecHJaMV9vKSpUITouXmFealBTIlJuKV5uJk1qbHA/JUVOMGZVQnE3TzFLXT5fV0pPJWMnW2c2QHQ6Ni9odXNgIU46ZXFKTCpRWC8paClnSWIkNFcpQVBoQGpvXSVDRjdnQkYiclotPilzQHVzJj4rIkBGcFBKcW5TLi8qTjZsLChgZUZxQzssanE4Oz9fXTkoUztSSEBTKjZmQmEoOTdbTVJZMEA2O2NWT0AhR2JvdWleOzFYSVMjSCxkJUlwaThUYFJATU1MVTV1UlViKGZUOi83Km1NU1AhcyctIWUwJz81bVlJLUMhX1JXQ1dSQzBeXS07W25yMzFEJipAcmZAVzBcbE5RP1doLDZlSEksM1hEN0lmOkZhYUdXQW04WihSL0EjXj8lNDBpYzZiTXFkQGwnPEVlaS08RzxoXVEoQCJxSEsrIXAiVWdONDxtZWpLKktaTWY1Xmo1OnRmUzJQc28rSyJUSicmb2JmOCInL1ZZZFBrNUVUNjoyKj5CNk06JHFnO1ooM245PDpRN1MmJykqWUxqJSJpOWlVXmlwRzNzT0ghZEE7Lm81ZG90IVFVNXA9aDVIXy1fbippbFFhI0cmL0BkcSo2Tz5BSjJIMF1gRTJpL18+W2JLMUNZNjRyaVRyWjwxUTlrWmVTQlQsJC1xLEokcVozNSxQWE1OQVYkWU51JUVWPzdlSyFzQC1IRGpoY1FwbURAI0UvZkddRH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTMKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMjIgMDAwMDAgbiAKMDAwMDAwMDIyOSAwMDAwMCBuIAowMDAwMDAwMzEyIDAwMDAwIG4gCjAwMDAwMDA0MjQgMDAwMDAgbiAKMDAwMDAwMDUwMSAwMDAwMCBuIAowMDAwMDAwNzA2IDAwMDAwIG4gCjAwMDAwMDA5MTEgMDAwMDAgbiAKMDAwMDAwMDk4MCAwMDAwMCBuIAowMDAwMDAxMjYwIDAwMDAwIG4gCjAwMDAwMDEzMjYgMDAwMDAgbiAKMDAwMDAwNDUzMCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw5ZDdhYjQ2NTMxMzI2NmQ1Njc4MmM2ZDJkMzg2NDM1Mz48OWQ3YWI0NjUzMTMyNjZkNTY3ODJjNmQyZDM4NjQzNTM+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDkgMCBSCi9Sb290IDggMCBSCi9TaXplIDEzCj4+CnN0YXJ0eHJlZgo1ODAxCiUlRU9GCg==","07":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9TeW1ib2wgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDIgL0tpZHMgWyA2IDAgUiA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzA0NAo+PgpzdHJlYW0KR2IhU24+PnM5SSg0UEZKUzxyJk9BbzB1bVhYZEM2NV8pTlReXyFTPTxOOjlVO1ZUYmpROnNzMlpGKW9HOls/R3BLITNoRyIvMD5uZicyTVBobWxubkZTbUJGcys7YzlNJEctSyNuUkkjI2AsL2xpKkYtZEdBciRzbENKZD9DdGdmYmZYQGI2PjoyQj9gTD10ZEM3OmVtJGllb0Y7aUQ1IjNSLlpDWjhKK1ItNEkrJTMvaTtOZCoiR1M5PSheKy9rXVAoJEVSRDhxcXRnPUp1SEA9bj4+Ok1tWDBFTm51cE5XMD91aGxpS2RAXDo2Myh1MzUuR2ZwdS1ZczFrYSc0VG0oXE9pcmFRK0pHNlpcbTJRJkw9LzprVyk0J2ZNS2NOUDBXU3VQWnAtS0pBY0U8PU5gRiZAcydFKyUvLChvcDNFVlNIPiE9dFpqJUQpLzFOSUxiOV9cVWNSUWIhPDkkTzhAcGInYnIyXmA6bmBeM15ub1NxZ0tpOkVSbiNkLjBBZD9TMW89aDg0MGthM1QjRkFGT05JXVJVWVtfc143R0Q9KiVjcC1SXk1dRFQ0KDlLL1M6MT9nSl0yUyM6OlwuMUUrKGJWQU5rY08pLDY0Yi0sTmBgbVsoY1gpbGJbck1HRlsyc0JBTytvR1Aybz9HZ1pnOSNoMFMiVTFQcyNJb1JWcXI0aGVrLTsnX29YKyk7UHM+PHFfJ1tTOlFUYUIjLTBSWiFwTChHRXRaUjdsWT42Xl8nZDtaZ1FbX18/J2pmQFk0JkVVMUc1MjsyPUpqb28kTD5fYj9aWUc4XzU/XGMvZlZYImVfbScpTEEyZFY5RSpTKUNSVlgoYlNsXitrOEFxQEpwJC8hNjsrOkJYJktsPFkzZnRiXDhbYC1mNzFKRVIoMlMjXyFBWmJXY0E6W3MhTGhsOzEpJ3UvSmIxWGs+VVhKRXU1TmA5OC4sZi1dST8/cT4oYGtJJUtIRVsvUGJNI209bSItQzUjLT4oR21bIVtkODJMKjotXV1RJkpfbD8uWkVeI1EhbEUtaVpaSWsyKVcvaDZMPFYiKG5aSjFtZTdrQElPKFFHMmtLLitBSkglbVA7bHFiKGk0T1EjaS0uMklqYG5uMy5lWl1FXDlyaV9KJSlVWENQImg1R0peQjczRG9EIVleMV5bTXBSNWVzSSM4bTBTc2FlLztXLyUzR3RMYWIoW2VUNFB1YC07VTMqK1w7RUInRW8oRUVic1A/Wk1WTEdsLUBbSFFvajs5RE5CUWlsakprcioyKyxOKkNUPWlgIyRgaidTSWYiMWpmVSkrNDtqZTVmZ3FwMykiKlgzMztOKzBYaEpgUUdSWGFLMUtJJVZOZ109JjxcbTJhRmU7YGxAR1FOVEItXmghXmpVdFBjbGVfXEZQWU5mXDdYZVg/QF9IaiFTN3JMJT8hXU9XdEtQLU1bM2NqdFBvbSxSc1cpaWRQNCxkdUM2Mjw5LGVUPUc2bypKJUsuSkNsXGIpcE9wTjtfJ1NnaE45dW5sNm49LTE2RFJKN1hQaVZTcVBcQVRVM01oOjRPNiN1IU1bJSkoIl83UidSKz1oPlxARTgyTWNmT3Ema3VAImNmZSQqITBsbkQ9QDAjZUc1NnNiQ0VmMz40WDtULEQkZiVmSTIiO24uT28pbkI9RFhgQENXRGtkdDd1b1c5aldoJCNmXyU7XjA/ZXNWaDIlLmxZIlxwWC1IK15sY04mZ2xHLDclLlw+biolSlFJdVdLc0ZwclQ6cD5OMF5bcUhURkUiJEBpSVUmLFg0RztgOy4iaVspcFlmPCo3Tjs6YCYsXEVUX2A/c2ssK2FhTmRbIjg6XFZRaFgrQ2phVG5yaUItPz1SPVNtcy9jKWNdVSM7MlJSUGE4V1xbPEo8cUUlamQvNT84IXRfTXIzPE5fLmszQ25QT0Y9TC5qRWwhImhsJElbNGshIkdaTDAsJVBkPjVNNnRSYGNnIzFGXSg3JTVuIS09VzFoWGpaUVlbYzVtT1IpaywrWHRCcWxWUVMmVkteJzpTUm0/aUVWKlk5U1dSLXBiR3BwLCc3Q1dXPGNvWHBqSV0tSDxwVG5URDc7LiNGYVtUJ11XTkVlTTNRNklDWSpmV049Vi5ucktlXTI0XihgQVErb11rKjxTX1RRX0lDWGNCTTk5LiNocFZSP2MiOGpvNTEjYitHXl0sX0pBKWouMzJbNyU9IjZvTzpjWWMxIzttPi8hRzcjWjdWZk1qJihGQD1idDcnPjQvQCZqbWwqREdpXCZuVkBTRixnQGdecWNKazs3ZTNYImZmOVxKYHRTYFJ0QnRDUCxnbU5vJVZVYFpfOUlcX3U2PUhDSyMrZmxEYz9TaVBtYi5ZUF9RIkpIM1QyPWVTJUAsPkEnWjlRLD8tUUokUyJfZVxQRE4rK0s9QEhxYUghNUNILVk9XjwlPHVzYjBZYVVVKU8nLktUbEhGKVNnN2oqZDxbT0RtV2IsPGdQZVpKVHJuOEs7K2hDaEZFJyNSPFhPWmBjTC5lRlJSX141MEBtSilpUFtfZVglLDtSWGJnS0ovY1ZjK0dQXktSS0gxWjIsbFcyOFpIVS9QQDRLK1hGTzNpbEVmR0RdO2JzWUVvR1oiUUBOIiloVVFDQlwiaWA0KmBVZVkvJ1A7TG1mYDNfVmdOLS8qaWRFUlc8bEY1RTMuPDM2My47ZVRiVjkxTzlkTDhLbVdIKm00YllUPjoldGlLY0FHNEAsQ1FaYWI8c0ZsUSNUZihBMT5gOTcxbElMNDRHOj1aYT0hPm85OmZwTFxhdTJASVM2WS9ZXVdTakhERzxkKVlHa0YvOi9nKGY5OWInUi9jSHEqW1RwPFxNKHJiWTklM1FyVSplM0ZIJjknOFBFRWZPaFZ0SkRrKjxgVD88YE4mUy4qdDsmV2QwXGUhWDQtOz0yW0liIU48ZFFxWD5dRidcJ2hvRktDR1EiMCpsZTtxUlNTI14jaWlqJiY4TVJBbiI7Pi05ZGosOG1jOl9MJFY+OTJjT2RFWFE7Sz1kQzs/LElMJS89L01nTFFobC5eYVhrbUxGOyYkJTNFLlErOGsqV0hHIkgtQmozVEJQOSZvak8vTm1LVkM2PSIpMzxAVDhBWmBKRGw6Q0NgJF9wZVQsV2xiTVBoZkdhc1g+VDN1bmFnXFo7TjNcZ1BdZm5bMDJMVTtNS2UyOypmRWdGSG02NEZhdS9nOEQiMFZVVkA9WzUzcU1ibiNlPSkjcms3LjNSTiU3NUAiZldEOXUpZmM/VkFEMm5XQVt0RDhnTVxVSWY+IkdgKTdGRUQlTlxIPFBDWSZiZTlGOSQ4Zk81TkYnQGpfUD8sPGdtU04oJHIoJTIkZSlbdFhAcT9vPi1NX2pTJ1NsNkJTPDZAP085Tk1JSzFZYjVEaW9dWDhBXi9JVmRQITRfYmRyUjdQXiYsb0VrKTZQaVEpQi1jaFJRI2JEY05OXDk7PVFoPjlBbktTczIsK01uamlRbmVOcionQCtcZSVncEd1ciY8P1khSSRCLXUuPjMkb2RAV1toJmtYWFJfUTdkNWApREZncCRQcW0qNldccV50YyNSOV9SVWFfKzFhZjAkM2tYLkg2OHM7MSJkXnQjcEYsK2UicTdxQ1xdXmo4VlMjNixCZitHSyovY1s6RzRaUTJaMTRrRj1bLmAtMDQyQj1BTW5adFFTbkBRbGZZKVBdNTQwYmVzN0FzR2ovVXBqb1JVVGdAK0VPU3NOJyhDZC1oPC1xUjdBLlA6T2ZWSVBSZjo2RlVXM1wpPEg6ZWVYXyVSW0QpKmRSV2s8THJbSWNnYW51Y1chZUAqWFI3NHJpTThIM04vXlM0OUwkLzFMMEg6cGJANllRJ3FGaEFIZk0sKFQ6VGgra1RAa0UsbS9OYSgzKHRdX3M5PzVIJmlyTm1TK1JVOkxGYFVFUCtqWmg1WGBASWJNP1RkPUtdVEssRipAaTo5MWczLE5KMFopM3JNYWdbXGBSLjRsKVFQKmVqb1Y7JjBdaUdqL2IvLCxYaCYoWU4mZGI2PWBsXyE1RkQ0MD42fj5lbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEwNjQKPj4Kc3RyZWFtCkdhdUhKZ04pJSwmOk4vM2xyMHVyLy9TQFFPTl5xcGdhYy8+N3VyKmI4O0xcSCZpTiJvcCJzdTBNYVldc2w/NTMwTkByLWpsbD5CRjRWLl5RMEBrVEwndTchbFw5USZFRVMsKVkjcE5jYEw6PFlraDFHO2phYmBdOV9CPV5SI3BSTjIrLDRiW2daTWBwZk1sXk4yNVViMyJbM3I4LzxWM29EYjZeKyE5IXFkVSZdImkrUHFhXjohPEFaQ3FidShwPC5FVzxFQFUwPmNDM0k2QnIkZV5gUVVSOXArXmFiTj4oZnFcYGBjYW9SP24sUmNwYmlKOTZcSnIjMSpPOUFdYE0qUk9gQz45RCImMkdGQVA5SSRzXy5xVzpINlNqaUUlS3VMLCM6TzsxUSRcLWFBNS05SFhfWDozbXBDY1ZDSCVQcUM5XmgxPV0/Y2QjNzFxLU45b11PJXMlRz8uYHE6IkMvZzFbLnB0QDxpJmoqTD5USnAsIjJbb05DYi9HRSNzUUxgSk1GPlw2M15PZWksOEZQbS1eVWE3ckJqSClZNj5CdGY9X0Zea2s7Iy1RTlIncmEna2VFajljOkVlJlZURFglRzRGJjMhQnBKUSJRVFxKWXMlTkk+VjdHLi1PaD9DMWU1UjZMOSJ1K0ttVVgvZXFvTyxUcyM6cz1ZQUVAWk5HPV5IMDN0TFAyNFdYcVtgNjA7WzQzOCdqM0hSdUJsXl5AWHVYPnQnPkQ0NzgwZWhqSl0odDpGNiZpOlNpZzhtP11ZOVVMSSYqUjtobi1wSHRgXEhwJCI0cGknck9PQyNnTl4lZm5Ca0xkUVxnIWtcbmc1MVg6YUNgKlVJIXU/M0pBY1IyaG5EWDhRM1tCXzNPMVwzNyxjODo0X0AsXidGI1xRIVckSSoiSzJfIlwqTW43I1FaU1M5blEjKUJgamZdSVNcNyI7OSozdUxWLzlER1ZxYCVdTnA0aVdGVidWKChhJmFiJy1DIVomJGFERkE2OEhhRWM9NGQ5VjU1TmI7IjthOiFALGNtOnJrVTkyaGpva0hNa2cqdWhEbVo+SiE+SmktPDpaSV8uSGc6PilNOm1rIkRKM1IkMyE7M00zKWBXTlstZFYlM2k3MzNqbSFjWzdmLjInUztjW1BvOnQwX21WdSFoXmEuNCpEN15xNlhsYywoX0gwajo6S0w9QDZGaVVXdXJCLDhwS2RIYkVmMkxnZTNkQjBJSz9iPWciN0gvSEUnXz9ETHIsIlFaXUoiaiQ5a2MtNitEMGhSJnRBOTUpJWhXbjotRzg+ITY5KlJiWG5NSTlCI047IyZzY0hGQEFlK1VLbjByc3FTLTlOXTA5ZCE0c2VRPCxFZkBDKztkYlNGa1M6ZnBHI080QmBvJStfSyJpaiFeNFomNWRcKWRrRjxwXX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTMKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMjIgMDAwMDAgbiAKMDAwMDAwMDIyOSAwMDAwMCBuIAowMDAwMDAwMzEyIDAwMDAwIG4gCjAwMDAwMDA0MjQgMDAwMDAgbiAKMDAwMDAwMDUwMSAwMDAwMCBuIAowMDAwMDAwNzA2IDAwMDAwIG4gCjAwMDAwMDA5MTEgMDAwMDAgbiAKMDAwMDAwMDk4MCAwMDAwMCBuIAowMDAwMDAxMjYwIDAwMDAwIG4gCjAwMDAwMDEzMjYgMDAwMDAgbiAKMDAwMDAwNDQ2MiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxkYjYxM2NiYjA5MWRlOGMxMmUzY2RmOGJlZTQ4MTQ0ND48ZGI2MTNjYmIwOTFkZThjMTJlM2NkZjhiZWU0ODE0NDQ+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDkgMCBSCi9Sb290IDggMCBSCi9TaXplIDEzCj4+CnN0YXJ0eHJlZgo1NjE4CiUlRU9GCg==","08":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL1phcGZEaW5nYmF0cyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgMTAgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MjIxMjEwNDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDUgMCBSIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyOTk5Cj4+CnN0cmVhbQpHYiFTbj5CQUxoKDRRIl0zKTxjJi9Dc0dmMl1mRGJmUWNEN1I7a0pSPkgsYycvQENJSCtebltDQDs5Uy1xanVASmFUYDAubnEwOlU7PHI+KV0+Kz9qPE1EYko3dU1sMTNQWyFJSV51KzopKiMpaktkT1VHSnJ0LUZFJ2dVcyMxbFB0ZWlCK3BZJlRZJSovQSFfPjhINltpIUBSQzNqQzgtbVM0cmBfdWFBN1JSbXIvOjlmcFBcR2M1VidUXi1hb28sXTZPaEk3cUdXPm0iXy1dM1MyVHQ3QGJfbF9ZWDc8bW4rNldbPCk/SSwkNChCVi0mIk9qUElpaSFGRiJZZTkwSE51W2RIJyVYaTs8VDxCL1NGRnIyalJBUUU6SFxdTz44QmY1dG9fLUFpZmNLcmhWXFcwbSxOPihPTlEzKTxISTArPmAwWTJsPmRkcz5sL2gnWSpSclZDP1AjMUYhTWZiQCtJQlM5O2lYYUdPJUREYEZVXGlWW3NOZ1FNQG91ZExEPGguN2JGK3JKPV0xQjdmUCZRdTE1R1hYQm4uMyRoUE8oMTtLLD9mNjYwSlIkaCshMyliQC5PNzBSMUdlP2UxP1JublVOPCFjcW45WF1aRnIsN3FfNmotKHArNF4iTm9UZVNqLiJ1Ll1XL0U7dGFyNUdZLGRkZ0wjOnFldDlGY3UtOEYtUEt1NGBLQ0xpMihCLjVLWkNqUyR1YmpPTzI4Ryt1ZWN1X2tmMEVSOyNQNDowIkBFLDBgJDYvbzlsbCZUMER0Sis4MiQ9Pk41OChJSDAxQ2lTWlBDMC0kLFhfO29pZiIvIkdjOXByKGtGamVacWBOQig0M3NcLiI2U1Fpa0JYIk5xYE09JGxTUEwvcDAlJFk4XGJrcCEqcjZLNGFbRm5DXjZgW2dEM29PPmopcVYvU3BLcGBxR1JVQTwhKFdNOUcuNDdZWV0paiNraVFELixsW0lUNDwka1ElSnQtclcqTGUoSUleLUBZNCM3WG9cPUtSXV9tST9GbmFccUtPY0J0Zlo4UlVTXC1HO0QxQ2clVipzZ0RzW0QoVDRcTisxPUJ0UFQ6VmAyTHIrdXJrKD9wJ0gqR1A5NXEmI2ZkcjBBZzVVSj03P0ZDcF1ucXBZKmVROm5fcixHbCRmWWgtMV9fcm8oYzZWWUJXMDE6JGs0O29rZ1lPUkYuJTdjVkktTjcocUpUXCVGUGs4MDFXPUAmMS8zJzhFSlo0N2JPaWBSLzJCVE0jRUdqYEs/OHA4PUZrckI8clNHRUsqLkNuQzZTbkNwKWQwK08ncnUtTHJkT0JyVjslPCJXbWI1LllfVjU1UDlSa14sY1dZTXU7Zmk6RWFUOTtbPC5CPT5rKlo2VWomRWJkdWIyTkUrdDhpUFczJVE9biRhNE1JUkRCJnRRV1FbKytBMEc8cVk8aGtCXkRXXD8+L1pNNzhhXi84LDVcJHQvXWNAKDlMY3FrblJyalVSL0ohL0t0MEReZTMiP1hzJiRndDpxMiV1aUZdPG1HWi9MLFRcQEpASCwmaTlJQCpbVylGIl9sXTRFKCVLMVApK2tuXDVTcWBudSFdczRpRSw9LDcrIidzNkQ5RiNPKzgtdDIkKTElSClCb2xhR1BKaE5FQF1FS2BCSCVYJDM9bE9FRF5cPFY9T3M7JFtsOU4tST5BKU0hJCFRckIpZD0xQmktP3FrK0trQUJLUktnKzxVOXRPMWVlRFVNWThpKSJdTHEuK29PWEssYjJkTStob0FPOUgiO2FbPkpjPWBEIStAKHBUblg6R1hlYVBvMFFlVEd0QGZwYVFxTF1eIk1ccHBZL05ZVWViaT07XTYpKnRwVkpwQSokJTpDTWcrI2Y2c150OjUvPCwvRkBXOGJLJ1Y2QyVIPlBhKXFwL2xuNSk+WHA6WEklJC1qPXVgbG4yNlEzZytQMy1QTVJodDQ/KVdFTkxbUD82KEZsaCVxQyQwNmIrO1tENzhOQFIkUi5eZGlMJDYqUVIjIjM7KUVCbENoQD9kInIwZ1c6bG5oVypdZi9SL0dfaVA7NzNDJHIqZ1RFPUZPLW5GKURPYypAYjQ7Nj1GRGJYW1MzTWQhOWAxPnMuQ1JbVkVJPE91Lig8R2t1P1RkZyotZ2E5LmBYWShQNlVeQUdjJk4xUj9ZcmEuR2VmbixuQlNmXXAmWGchTl9JYiVAPVwiLmk3YDlSQktadXRTNzdXJFU+JUhyOSQrPVJMIW5lMm9XdHNuPjcuaDkpXUU4OEY+JExDXlprPjIhIXNNKWo7SDZkJGZAQygpRCpfSEVYSCFYIjJCPGppPDxoYzg/c1dRXmJqc1NKTDsxaFZTQWdVPChJXTU3PltrJz43K3RsO1xoNStHYkFKblZFcmhDWiUnVlM0YCFuXUZsYWVFQVo8amxmKmgjXHJoJUJPKF9wV1lEbUZJcG5NRDkzZ2cqaUNeQ1xcKjEzXzwiPGxcb3VIcCpuQ2ktMTVEXVczUCM3SFNZLkc7Uz5VSFJbMnJSKihNYypQTkItaFxYYlFZYFloOVtCVj0/UWVrPkddaCxEKnFkZS4yaHJTWG4oVnAmVFVIcysmXFpeRW1eUF1nbDFTUEZlL14wYktNZF1bOlVbRVdtPUE5YGovUlJYNjhaJnJZUU4xc1hkbTI1O2o0X01CMFopNkUpLE0lWmRaNydGRjMqWHBwPklsLWFIKVpOLVgqKjlAcF9eKmhTZi9aQGNmaEhlTS0tNSk0QC9FWzg1c0NjLyRsXVFIOmEsJ005ODFqXllpYEJDMixGbGRVSDhHS3QvaUFvckIpQT1ML1BgWktqOVxfako/ZFV1R3QjaEBEJkkzQThSOk9DRistQD1MZWRaQjIhNG1oWz1SYzJtaDMzSVhqZU9RPWZFQSUmVSFDMkcrUDIvRSNDaTpTU1NTKWc4ajdzZU5RUFlISm4wPUBzb1Y4NVw/Z3BwbTgzXl40S188bj91T0tzdSkjQFRSbHAjWm1eYUY4LVZYbWJwUGtKUWwpP1BnTiNrNGhRZFloVFw/Q2wtVytxLTE8KkUiJlU7WmNlTmY9cD9kQGVGRi1kaTJKTiZecHA9Q11kJXFZaWhWamBUdWpHLTUidF5KNidgPWwiXjRgKDcwPm9cQ29RdGtRdGBSOF1sNFJROGQxKF1XIyVfJDRLcW10Y1hqQidEJG1rNkhALkVoMT1PU1lDXCZuYSRxV2w+OGlMdEA4XmxZU1VBY1U9bWBIYVAqYlNCKXJEJ1RMK2w2a01CSiE1VE88bGtkbEEjVVVmVCNhOF5VYDxBczVsY2EtSUZDUTJsUUdsNXVUP14/OC5xVFJjaTNXTlRSUig8a0ojLjldbjxdO2Fhbms5UzQmQWxAaWgoPTgxKGVAZE4pRC0oVEpXQydKbTckQUBVaGJMOTo5MEVYbGQ5IW5LSWFFaFlNYjsuXlFLZjRwJjleOmdoS2xlSV8rOSFYMDxFdEQrJSMjSiZdbzQwJVQ9YWgxbVRcWS5IQ2wkXitHP2ViOTBeM28uLDxxZm0idXFqLk1QL2tNLDcvSylDNmtlV1lFRCo6MygoV2JuPWhLYkdmMjUqVCQxMVFcZDlrV1tIYiRiXDRGIls7LGhCb0ltPVgyQkpQSzFuKE5jUUdJPlQpbCxvNENjbG5kWTdHKydqZC08Jj9lYVwta0hfTEpwPFk3blZ1JSNZXW5gT15WZlNYM0FRZTJGcSZwTm5yJGpWLmRkIXEsU1E8U3JANDsuQiJkPXJESE9vZXNhYCQ4NjArJEtiMnE7W1pWPktXaDxIIzxxUDdgMS5lJC5UdGhnYjxpMUtbWSdQcmdXWGh1by9NVC8hTF1IWSFfcVpmXk5gZGFWKzQ5W0c+anBmXVhtP0otKmhqKC9cKlMkUiMvWGByP3VhLCNhQFg5PlYvbmcoQ1UyXjEqKC9SdFBxWlJkRVNYYHNIYicyNElQKEUnIS06QkVJK14yWmhPJSotJERXPUdIcip1Rkc/Rjh+PmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTAwNwo+PgpzdHJlYW0KR2F1SEk5bG8mSSZBQEMybSY/YWpDYCRMXmFQO3JgUD4jLygmbSlkLjZCZEwpTEVbRTZYUStmZiJpWDgxRWcnNkZVUUokXTUtOSJjZ08zVHRuXHM1LkNeXWBFIlcpKHAwRmstQDBNKk9rcmRfJyJpcDIyPTgwcylDOEwtUFc2JWwqREl0cUhxI2dLK004PjtvVyRBJWteOztqMDskO3RUNFI+VG9CJiUtdV1iTzosVSpmXnRwJjlTXC0xOEZkOU47UClXW04tVGctXF0iKW4zXWcwUGA+cGUyI11XTFZQb00kJjInP3NVLmA/LVo2Yj84WztFNXNpRzdANFVxTSNyazgyPiwiZyUsJkpQNWMkaC8jW2NRYDNjT25JQGEoWTJOJCM4TVtva2FHN1MlWSxWIUdqOjpNcGYhUjZaYSQuN09aYGRcaUlRbF8rZzY6bEwzYF5LNG04Mj90YGRhZV46YCJEXUZkXi1jcW5wR1FaZ1ZfXmdtMUE1RyVbaEtyK0NvTV5MISJHS24mIjhfVC1iLioqaDQhUEBQS1RBNWk5OGp1Kkt0SEYrVUc9bShdWG87aSkwXjU1KFYwNUxlTmBcZ3MmLyRuJnNXUS9rW0ZaWD0sXGs6LjlHRWhxN3BxQylIL0pIOVhgKS5McS8yXiFjYyNFOGw1bTA9Qi8mISV1JThTO0plSFRYW280cERILUFeXHJlMUA5NEo9SGYoKHVWXyNoWmw+LlElS2E4bjpaQGlTNUAlcitPMThuKjw3OFxkJz8kdT1FLD5pTUMoJWVlQiI6dVRPciIoNXVcSzc9TV4tbDkjbS5maGBEaEBDZC9qP1FsKDYmTjVrTSZdUCpRTiMlV2EjX1QrXl5JJCM7VnFJXSNvRTk/ZmJwPE8ka2pMIV1AMkQqcEYjTk9jdTRvIjlJbi1GOkRVQHRaUVYxXEFnPFAiRTBUT1cjNi9CWzt0cm5gbnVjL0kmLjI7Qiw1QDk7MzFQQmxaKzJoRDk+R3Q3cztJVElIQ1Rwcis3UWUsPEJeX2FeQUI+Jy5RX1w8dVtdc1hcaGBnUWA1PlBWX0xIWS9XMVU8Oms0Z19tVTFTWUw0TGVkIV83TlNjVWJTNmowUCZrTExfZ24mTyszOChGbkleUDopQipWYkosal9pcykjLUMrYXAsWjVzLmJ1UTMvXlRoKT0/NilQLSZzNiMxbVcrOk0rWT4sb2ZTYGY7XEE9SWArZ2NSbFghTWpbdC91bi9jaj1yUFQ3RiZaZCxPKSY1UnBAMG87cVowclp1Zi9AUjo1dSRDNCkzK00rY0tERSFvaE82RmxkVEc3ZUArIi83OUtIcW5GL15Xfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAwMCBuIAowMDAwMDAwMjE5IDAwMDAwIG4gCjAwMDAwMDAzMDIgMDAwMDAgbiAKMDAwMDAwMDQxNCAwMDAwMCBuIAowMDAwMDAwNjE4IDAwMDAwIG4gCjAwMDAwMDA4MjIgMDAwMDAgbiAKMDAwMDAwMDg5MCAwMDAwMCBuIAowMDAwMDAxMTcwIDAwMDAwIG4gCjAwMDAwMDEyMzUgMDAwMDAgbiAKMDAwMDAwNDMyNiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxmZGU2M2MwODg0NjA0MjVjY2NkMTMwY2FhM2U5Y2JkZj48ZmRlNjNjMDg4NDYwNDI1Y2NjZDEzMGNhYTNlOWNiZGY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDggMCBSCi9Sb290IDcgMCBSCi9TaXplIDEyCj4+CnN0YXJ0eHJlZgo1NDI1CiUlRU9GCg=="};
+
+function downloadPDF(moduleNum, title) {
+  const b64 = PDFS[moduleNum];
+  if (!b64) { alert("PDF not available for this module."); return; }
+  const byteChars = atob(b64);
+  const byteNums = new Array(byteChars.length);
+  for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+  const blob = new Blob([new Uint8Array(byteNums)], {type: "application/pdf"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Module_" + moduleNum + "_" + title.replace(/[^a-zA-Z0-9]/g,"_") + ".pdf";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
